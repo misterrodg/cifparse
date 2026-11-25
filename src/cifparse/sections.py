@@ -132,7 +132,7 @@ class Sections:
     def get_section_r_lines(self) -> list[str]:
         return self.section_r_lines
 
-    def get_section_r(self) -> SectionP:
+    def get_section_r(self) -> SectionR:
         return self.section_r
 
     def get_section_t_lines(self) -> list[str]:
