@@ -38,7 +38,7 @@ class Waypoint(RecordBase):
                 continue
             else:
                 application = extract_field(line, w_con.application)
-                if application == a_table.standard:
+                if application in [a_table.standard, a_table.extension]:
                     continuation = Continuation(self.is_terminal)
                     self.continuation.append(continuation.from_line(line))
                     was_last_planning = False
