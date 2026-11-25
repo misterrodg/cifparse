@@ -1,5 +1,5 @@
 def _check_empty_string(string: str) -> bool:
-    return True if string.strip() == "" else False
+    return string.strip() == ""
 
 
 def _string_or_none(string: str) -> str | None:
