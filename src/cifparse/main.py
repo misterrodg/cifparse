@@ -52,9 +52,9 @@ CYCLE_LENGTH_DAYS = 28
 class CIFP:
     _exists: bool
     _file_path: str
-    _cycle_id: str
-    _effective_from: str
-    _effective_to: str
+    _cycle_id: str | None
+    _effective_from: str | None
+    _effective_to: str | None
 
     _sections: Sections
 
@@ -147,7 +147,7 @@ class CIFP:
 
         if self._exists:
             with open(self._file_path) as cifp_file:
-                self._sections = Sections(cifp_file)
+                self._sections = Sections(list(cifp_file))
 
     def _set_path(self, path: str) -> None:
         self._file_path = path
@@ -357,7 +357,7 @@ class CIFP:
         return
 
     def parse_enroute_comms(self) -> None:
-        if self._enroute_comms:
+        if self._exists:
             self._enroute_comms = EnrouteComms(
                 self._sections.section_e.get_communication()
             )
@@ -407,7 +407,7 @@ class CIFP:
         return
 
     def parse_gates(self) -> None:
-        if self._gates:
+        if self._exists:
             self._gates = Gates(self._sections.section_p.get_airport_gates())
         return
 
