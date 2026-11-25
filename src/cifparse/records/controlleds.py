@@ -79,7 +79,6 @@ class Controlleds:
             self._create_controlled_segments(db_cursor)
         if time:
             process_table(db_cursor, time)
-        return
 
     def _create_controlleds_table(self, db_cursor: Cursor) -> None:
         table_name = "controlleds"
@@ -88,7 +87,6 @@ class Controlleds:
 
         create_statement = f"CREATE TABLE {table_name} AS SELECT DISTINCT st, area, sec_code, sub_code, center_region, airspace_type, center_id, center_sec_code, center_sub_code, airspace_class, airspace_name FROM controlled_points WHERE airspace_name IS NOT NULL;"
         db_cursor.execute(create_statement)
-        return
 
     def _create_controlled_segments(self, db_cursor: Cursor) -> None:
         table_name = "controlled_airspace_segments"
@@ -97,4 +95,3 @@ class Controlleds:
 
         create_statement = f"CREATE TABLE {table_name} AS SELECT st, area, sec_code, sub_code, center_region, airspace_type, center_id, center_sec_code, center_sub_code, airspace_class, mult_code, lower_limit, lower_unit, upper_limit, upper_unit, airspace_name FROM controlled_points WHERE lower_limit IS NOT NULL OR upper_limit IS NOT NULL;"
         db_cursor.execute(create_statement)
-        return

@@ -94,7 +94,6 @@ class Restrictives:
             process_table(db_cursor, continuation)
         if time:
             process_table(db_cursor, time)
-        return
 
     def _create_restrictives_table(self, db_cursor: Cursor) -> None:
         table_name = "restrictives"
@@ -103,7 +102,6 @@ class Restrictives:
 
         create_statement = f"CREATE TABLE {table_name} AS SELECT DISTINCT st, area, sec_code, sub_code, region, restrictive_type, restrictive_id, restrictive_name FROM restrictive_points WHERE restrictive_name IS NOT NULL;"
         db_cursor.execute(create_statement)
-        return
 
     def _create_restrictive_segments_table(self, db_cursor: Cursor) -> None:
         table_name = "restrictive_segments"
@@ -112,4 +110,3 @@ class Restrictives:
 
         create_statement = f"CREATE TABLE {table_name} AS SELECT st, area, sec_code, sub_code, restrictive_id, mult_code, lower_limit, lower_unit, upper_limit, upper_unit, restrictive_name FROM restrictive_points WHERE lower_limit IS NOT NULL OR upper_limit IS NOT NULL;"
         db_cursor.execute(create_statement)
-        return

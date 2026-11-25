@@ -148,4 +148,3 @@ class VHFNavaids:
             process_table(db_cursor, planning_continuation)
         if limitation:
             process_table(db_cursor, limitation)
-        return

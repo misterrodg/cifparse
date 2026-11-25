@@ -17,4 +17,3 @@ class Validity:
 
     def to_db(self, db_cursor: Cursor) -> None:
         process_table(db_cursor, [self.primary])
-        return

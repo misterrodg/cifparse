@@ -52,4 +52,3 @@ class AlternateRecords:
 
         if primary:
             process_table(db_cursor, primary)
-        return

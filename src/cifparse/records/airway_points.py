@@ -117,7 +117,6 @@ class AirwayPoints:
             process_table(db_cursor, planning)
         if planning_continuation:
             process_table(db_cursor, planning_continuation)
-        return
 
     def _create_airways_table(self, db_cursor: Cursor) -> None:
         table_name = "airways"
@@ -126,4 +125,3 @@ class AirwayPoints:
 
         create_statement = f"CREATE TABLE {table_name} AS SELECT DISTINCT st, area, sec_code, sub_code, airway_id, six_char FROM airway_points;"
         db_cursor.execute(create_statement)
-        return

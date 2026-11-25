@@ -78,4 +78,3 @@ class HeliMSAs:
             process_table(db_cursor, primary)
         if continuation:
             process_table(db_cursor, continuation)
-        return

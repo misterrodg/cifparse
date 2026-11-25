@@ -116,4 +116,3 @@ class Airports:
             process_table(db_cursor, planning)
         if planning_continuation:
             process_table(db_cursor, planning_continuation)
-        return

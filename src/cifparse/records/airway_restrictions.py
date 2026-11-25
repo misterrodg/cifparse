@@ -161,4 +161,3 @@ class AirwayRestrictions:
             process_table(db_cursor, note_primary)
         if note_continuation:
             process_table(db_cursor, note_continuation)
-        return

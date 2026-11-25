@@ -93,4 +93,3 @@ class FlightPlannings:
             process_table(db_cursor, continuation)
         if time:
             process_table(db_cursor, time)
-        return

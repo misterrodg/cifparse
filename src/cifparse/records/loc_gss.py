@@ -93,4 +93,3 @@ class LOC_GSs:
             process_table(db_cursor, continuation)
         if simulation:
             process_table(db_cursor, simulation)
-        return

@@ -93,4 +93,3 @@ class EnrouteComms:
             process_table(db_cursor, combined)
         if time:
             process_table(db_cursor, time)
-        return

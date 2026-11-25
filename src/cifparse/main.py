@@ -158,7 +158,6 @@ class CIFP:
             print(
                 f"CIFP Parser :: Unable to find CIFP file at: {path} :: Interpreted as {path}"
             )
-        return
 
     def _verify_date_format(self, text: str) -> bool:
         pattern = r"^(0[1-9]|[12]\d|3[01]) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) \d{4}$"
@@ -173,7 +172,6 @@ class CIFP:
             self._effective_from = effective_from_obj.strftime("%Y-%m-%d")
             effective_to_obj = effective_from_obj + timedelta(days=CYCLE_LENGTH_DAYS)
             self._effective_to = effective_to_obj.strftime("%Y-%m-%d")
-        return
 
     def to_db(self, db_file_path: str) -> None:
         if os.path.exists(db_file_path):
@@ -299,81 +297,68 @@ class CIFP:
 
         connection.commit()
         connection.close()
-        return
 
     def parse_moras(self) -> None:
         if self._exists:
             self._moras = MORAs(self._sections.section_a.get_moras())
-        return
 
     def parse_vhf_navaids(self) -> None:
         if self._exists:
             self._vhf_navaids = VHFNavaids(self._sections.section_d.get_vhf())
-        return
 
     def parse_ndb_navaids(self) -> None:
         if self._exists:
             self._ndb_navaids = NDBNavaids(self._sections.section_d.get_ndb())
-        return
 
     def parse_enroute_waypoints(self) -> None:
         if self._exists:
             self._enroute_waypoints = Waypoints(
                 self._sections.section_e.get_enroute_waypoints()
             )
-        return
 
     def parse_airway_markers(self) -> None:
         if self._exists:
             self._airway_markers = AirwayMarkers(
                 self._sections.section_e.get_airway_markers()
             )
-        return
 
     def parse_holds(self) -> None:
         if self._exists:
             self._holds = Holds(self._sections.section_e.get_holding_patterns())
-        return
 
     def parse_airway_points(self) -> None:
         if self._exists:
             self._airway_points = AirwayPoints(
                 self._sections.section_e.get_airway_points()
             )
-        return
 
     def parse_preferred_routes(self) -> None:
         if self._exists:
             self._preferred_routes = PreferredRoutes(
                 self._sections.section_e.get_preferred_routes()
             )
-        return
 
     def parse_airway_restrictions(self) -> None:
         if self._exists:
             self._airway_restrictions = AirwayRestrictions(
                 self._sections.section_e.get_airway_restrictions()
             )
-        return
 
     def parse_enroute_comms(self) -> None:
         if self._exists:
             self._enroute_comms = EnrouteComms(
                 self._sections.section_e.get_communication()
             )
-        return
 
     def parse_heliports(self) -> None:
         if self._exists:
             self._heliports = Heliports(self._sections.section_h.get_heliports())
-        return
 
     def parse_heli_terminal_waypoints(self) -> None:
         if self._exists:
             self._heli_terminal_waypoints = HeliWaypoints(
                 self._sections.section_h.get_terminal_waypoints()
             )
-        return
 
     def parse_heli_procedures(self) -> None:
         if self._exists:
@@ -382,41 +367,34 @@ class CIFP:
             heli_procedures_lines.extend(self._sections.section_h.get_stars())
             heli_procedures_lines.extend(self._sections.section_h.get_iaps())
             self._heli_procedures = HeliProcedures(heli_procedures_lines)
-        return
 
     def parse_heli_taas(self) -> None:
         if self._exists:
             self._heli_taas = HeliTAAs(self._sections.section_h.get_taas())
-        return
 
     def parse_heli_msas(self) -> None:
         if self._exists:
             self._heli_msas = HeliMSAs(self._sections.section_h.get_msas())
-        return
 
     def parse_heli_terminal_comms(self) -> None:
         if self._exists:
             self._heli_terminal_comms = HeliTerminalComms(
                 self._sections.section_h.get_communications()
             )
-        return
 
     def parse_airports(self) -> None:
         if self._exists:
             self._airports = Airports(self._sections.section_p.get_airports())
-        return
 
     def parse_gates(self) -> None:
         if self._exists:
             self._gates = Gates(self._sections.section_p.get_airport_gates())
-        return
 
     def parse_terminal_waypoints(self) -> None:
         if self._exists:
             self._terminal_waypoints = Waypoints(
                 self._sections.section_p.get_terminal_waypoints(), True
             )
-        return
 
     def parse_procedures(self) -> None:
         if self._exists:
@@ -425,108 +403,90 @@ class CIFP:
             procedures_lines.extend(self._sections.section_p.get_stars())
             procedures_lines.extend(self._sections.section_p.get_iaps())
             self._procedures = ProcedurePoints(procedures_lines)
-        return
 
     def parse_runways(self) -> None:
         if self._exists:
             self._runways = Runways(self._sections.section_p.get_runways())
-        return
 
     def parse_loc_gss(self) -> None:
         if self._exists:
             self._loc_gss = LOC_GSs(self._sections.section_p.get_loc_gss())
-        return
 
     def parse_company_routes(self) -> None:
         if self._exists:
             self._company_routes = CompanyRoutes(
                 self._sections.section_r.get_company_routes()
             )
-        return
 
     def parse_alternate_records(self) -> None:
         if self._exists:
             self._alternate_records = AlternateRecords(
                 self._sections.section_r.get_alternate_records()
             )
-        return
 
     def parse_taas(self) -> None:
         if self._exists:
             self._taas = TAAs(self._sections.section_p.get_taas())
-        return
 
     def parse_mlss(self) -> None:
         if self._exists:
             self._mlss = MLSs(self._sections.section_p.get_mlss())
-        return
 
     def parse_terminal_markers(self) -> None:
         if self._exists:
             self._terminal_markers = TerminalMarkers(
                 self._sections.section_p.get_markers()
             )
-        return
 
     def parse_path_points(self) -> None:
         if self._exists:
             self._path_points = PathPoints(self._sections.section_p.get_path_points())
-        return
 
     def parse_flight_plannings(self) -> None:
         if self._exists:
             self._flight_plannings = FlightPlannings(
                 self._sections.section_p.get_flight_plannings()
             )
-        return
 
     def parse_msas(self) -> None:
         if self._exists:
             self._msas = MSAs(self._sections.section_p.get_msas())
-        return
 
     def parse_glss(self) -> None:
         if self._exists:
             self._glss = GLSs(self._sections.section_p.get_glss())
-        return
 
     def parse_terminal_comms(self) -> None:
         if self._exists:
             self._terminal_comms = TerminalComms(
                 self._sections.section_p.get_communications()
             )
-        return
 
     def parse_cruise_tables(self) -> None:
         if self._exists:
             self._cruise_tables = CruiseTables(
                 self._sections.section_t.get_cruise_tables()
             )
-        return
 
     def parse_reference_tables(self) -> None:
         if self._exists:
             self._reference_tables = ReferenceTables(
                 self._sections.section_t.get_reference_tables()
             )
-        return
 
     def parse_controlled(self) -> None:
         if self._exists:
             self._controlleds = Controlleds(self._sections.section_u.get_controlled())
-        return
 
     def parse_fir_uir(self) -> None:
         if self._exists:
             self._fir_uirs = FIRUIRs(self._sections.section_u.get_fir_uir())
-        return
 
     def parse_restrictive(self) -> None:
         if self._exists:
             self._restrictives = Restrictives(
                 self._sections.section_u.get_restrictive()
             )
-        return
 
     def parse(self) -> None:
         self.parse_moras()
@@ -566,7 +526,6 @@ class CIFP:
         self.parse_controlled()
         self.parse_fir_uir()
         self.parse_restrictive()
-        return
 
     def get_moras(self) -> list[MORA]:
         return self._moras.records

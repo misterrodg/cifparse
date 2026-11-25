@@ -134,7 +134,6 @@ class HeliProcedures:
             process_table(db_cursor, planning)
         if planning_continuation:
             process_table(db_cursor, planning_continuation)
-        return
 
     def _create_procedures_table(self, db_cursor: Cursor) -> None:
         table_name = "heli_procedures"
@@ -143,7 +142,6 @@ class HeliProcedures:
 
         create_statement = f"CREATE TABLE {table_name} AS SELECT DISTINCT st, area, sec_code, fac_id, fac_region, fac_sub_code, procedure_id FROM heli_procedure_points;"
         db_cursor.execute(create_statement)
-        return
 
     def _create_procedure_segments_table(self, db_cursor: Cursor) -> None:
         table_name = "heli_procedure_segments"
@@ -152,4 +150,3 @@ class HeliProcedures:
 
         create_statement = f"CREATE TABLE {table_name} AS SELECT DISTINCT st, area, sec_code, fac_id, fac_region, fac_sub_code, procedure_id, procedure_type, transition_id FROM heli_procedure_points;"
         db_cursor.execute(create_statement)
-        return
