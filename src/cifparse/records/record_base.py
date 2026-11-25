@@ -3,43 +3,43 @@ from abc import ABC
 
 class RecordBase(ABC):
     def has_primary(self) -> bool:
-        return True if self.primary is not None else False
+        return bool(self.primary)
 
     def has_continuation(self) -> bool:
-        return True if self.continuation is not None else False
+        return bool(self.continuation)
 
     def has_combined(self) -> bool:
-        return True if self.combined is not None else False
+        return bool(self.combined)
 
     def has_callsign(self) -> bool:
-        return True if self.callsign is not None else False
+        return bool(self.callsign)
 
     def has_extension(self) -> bool:
-        return True if self.extension is not None else False
+        return bool(self.extension)
 
     def has_limitation(self) -> bool:
-        return True if self.limitation is not None else False
+        return bool(self.limitation)
 
     def has_narrative(self) -> bool:
-        return True if self.narrative is not None else False
+        return bool(self.narrative)
 
     def has_time(self) -> bool:
-        return True if self.time is not None else False
+        return bool(self.time)
 
     def has_nar_time(self) -> bool:
-        return True if self.nar_time is not None else False
+        return bool(self.nar_time)
 
     def has_se_time(self) -> bool:
-        return True if self.se_time is not None else False
+        return bool(self.se_time)
 
     def has_planning(self) -> bool:
-        return True if self.planning is not None else False
+        return bool(self.planning)
 
     def has_planning_continuation(self) -> bool:
-        return True if self.planning_continuation is not None else False
+        return bool(self.planning_continuation)
 
     def has_simulation(self) -> bool:
-        return True if self.simulation is not None else False
+        return bool(self.simulation)
 
     def has_procedure(self) -> bool:
-        return True if self.procedure is not None else False
+        return bool(self.procedure)
