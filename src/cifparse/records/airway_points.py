@@ -49,7 +49,9 @@ class AirwayPoint(RecordBase):
                     continue
                 if was_last_planning:
                     planning_continuation = PlanningContinuation()
-                    self.planning_continuation = planning_continuation.from_line(line)
+                    self.planning_continuation.append(
+                        planning_continuation.from_line(line)
+                    )
                     was_last_planning = False
                     continue
 

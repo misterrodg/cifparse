@@ -46,7 +46,9 @@ class AirwayRestriction(RestrictionBase):
                     continue
                 else:
                     alt_exc_continuation = AltExcContinuation()
-                    self.alt_exc_continuation = alt_exc_continuation.from_line(line)
+                    self.alt_exc_continuation.append(
+                        alt_exc_continuation.from_line(line)
+                    )
                     continue
             if rest_type == rt_table.cruising_table:
                 cont_rec_no = extract_field(line, w_cru.cont_rec_no)
@@ -56,7 +58,7 @@ class AirwayRestriction(RestrictionBase):
                     continue
                 else:
                     cruise_continuation = CruiseContinuation()
-                    self.cruise_continuation = cruise_continuation.from_line(line)
+                    self.cruise_continuation.append(cruise_continuation.from_line(line))
                     continue
             if rest_type == rt_table.seasonal_restriction:
                 cont_rec_no = extract_field(line, w_clo.cont_rec_no)
@@ -72,7 +74,7 @@ class AirwayRestriction(RestrictionBase):
                     continue
                 else:
                     note_continuation = NoteContinuation()
-                    self.note_continuation = note_continuation.from_line(line)
+                    self.note_continuation.append(note_continuation.from_line(line))
                     continue
 
     def __repr__(self):
