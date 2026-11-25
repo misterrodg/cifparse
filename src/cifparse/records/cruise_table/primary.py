@@ -60,6 +60,8 @@ class Primary(Base):
         self.vert_sep_4 = extract_field(line, w_pri.vert_sep_4)
         self.level_to_4 = extract_field(line, w_pri.level_to_4)
 
+        return self
+
     def ordered_fields(self) -> dict:
         result = []
         result.extend(super().ordered_leading())

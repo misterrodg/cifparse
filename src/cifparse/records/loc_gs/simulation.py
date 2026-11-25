@@ -48,6 +48,8 @@ class Simulation(Base):
         self.app_ident_4 = extract_field(line, w_sim.app_ident_4)
         self.app_ident_5 = extract_field(line, w_sim.app_ident_5)
 
+        return self
+
     def ordered_fields(self) -> list:
         result = []
         result.extend(super().ordered_leading())

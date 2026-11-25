@@ -73,6 +73,8 @@ class Primary(Base):
         self.val = extract_field(line, w_pri.val)
         self.crc = extract_field(line, w_pri.crc)
 
+        return self
+
     def ordered_fields(self) -> list:
         result = []
         result.extend(super().ordered_leading())

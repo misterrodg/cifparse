@@ -49,6 +49,8 @@ class Primary(Base):
         self.datum_code = extract_field(line, w_pri.datum_code)
         self.marker_name = extract_field(line, w_pri.marker_name)
 
+        return self
+
     def ordered_fields(self) -> dict:
         result = []
         result.extend(super().ordered_leading())
