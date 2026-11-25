@@ -15,7 +15,7 @@ from sqlite3 import Cursor
 
 
 class Airport(RecordBase):
-    primary: Primary
+    primary: Primary | None
     continuation: list[Continuation]
     planning: list[Planning]
     planning_continuation: list[PlanningContinuation]

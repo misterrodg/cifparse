@@ -13,7 +13,7 @@ from sqlite3 import Cursor
 
 
 class FIRUIR(RecordBase):
-    primary: Primary
+    primary: Primary | None
     continuation: list[Continuation]
 
     def __init__(self, fir_uir_partition: list[str]):

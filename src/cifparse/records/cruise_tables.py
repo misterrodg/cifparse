@@ -7,7 +7,7 @@ from sqlite3 import Cursor
 
 
 class CruiseTable(RecordBase):
-    primary: Primary
+    primary: Primary | None
 
     def __init__(self, cruise_table_line: str):
         self.primary = None

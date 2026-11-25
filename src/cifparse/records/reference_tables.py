@@ -13,7 +13,7 @@ from sqlite3 import Cursor
 
 
 class ReferenceTable(RecordBase):
-    primary: Primary
+    primary: Primary | None
     continuation: list[Continuation]
 
     def __init__(self, reference_table_partition: list[str]):

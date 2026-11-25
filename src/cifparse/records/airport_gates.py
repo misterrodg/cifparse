@@ -13,7 +13,7 @@ from sqlite3 import Cursor
 
 
 class Gate(RecordBase):
-    primary: Primary
+    primary: Primary | None
     continuation: list[Continuation]
 
     def __init__(self, gate_partition: list[str]):

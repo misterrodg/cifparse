@@ -14,7 +14,7 @@ from sqlite3 import Cursor
 
 
 class FlightPlanning(RecordBase):
-    primary: Primary
+    primary: Primary | None
     continuation: list[Continuation]
     time: list[Time]
 

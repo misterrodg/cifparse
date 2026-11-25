@@ -14,7 +14,7 @@ from sqlite3 import Cursor
 
 
 class Restrictive(RecordBase):
-    primary: Primary
+    primary: Primary | None
     continuation: list[Continuation]
     time: list[Time]
 

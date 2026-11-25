@@ -7,7 +7,7 @@ from sqlite3 import Cursor
 
 
 class MORA(RecordBase):
-    primary: Primary
+    primary: Primary | None
 
     def __init__(self, mora_line: str):
         self.primary = None

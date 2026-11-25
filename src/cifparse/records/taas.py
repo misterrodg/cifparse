@@ -13,7 +13,7 @@ from sqlite3 import Cursor
 
 
 class TAA(RecordBase):
-    primary: Primary
+    primary: Primary | None
     continuation: list[Continuation]
 
     def __init__(self, taa_partition: list[str]):

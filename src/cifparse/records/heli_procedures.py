@@ -16,7 +16,7 @@ from sqlite3 import Cursor
 
 
 class HeliProcedure(RecordBase):
-    primary: Primary
+    primary: Primary | None
     continuation: list[Continuation]
     simulation: list[Simulation]
     planning: list[Planning]

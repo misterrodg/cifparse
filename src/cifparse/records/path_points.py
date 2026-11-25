@@ -13,7 +13,7 @@ from sqlite3 import Cursor
 
 
 class PathPoint(RecordBase):
-    primary: Primary
+    primary: Primary | None
     continuation: list[Continuation]
 
     def __init__(self, path_point_partition: list[str]):

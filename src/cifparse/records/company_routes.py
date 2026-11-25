@@ -7,7 +7,7 @@ from sqlite3 import Cursor
 
 
 class CompanyRoute(RecordBase):
-    primary: Primary
+    primary: Primary | None
 
     def __init__(self, company_route_line: str):
         self.primary = None

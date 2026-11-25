@@ -14,7 +14,7 @@ from sqlite3 import Cursor
 
 
 class EnrouteComm(RecordBase):
-    primary: Primary
+    primary: Primary | None
     combined: list[Combined]
     time: list[Time]
 

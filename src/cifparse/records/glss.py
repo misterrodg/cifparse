@@ -13,7 +13,7 @@ from sqlite3 import Cursor
 
 
 class GLS(RecordBase):
-    primary: Primary
+    primary: Primary | None
     continuation: list[Continuation]
 
     def __init__(self, gls_partition: list[str]):

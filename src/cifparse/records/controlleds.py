@@ -13,7 +13,7 @@ from sqlite3 import Cursor
 
 
 class Controlled(RecordBase):
-    primary: Primary
+    primary: Primary | None
     time: list[Time]
 
     def __init__(self, record_partitioned: list[str]):

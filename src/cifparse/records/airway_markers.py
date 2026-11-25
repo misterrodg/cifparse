@@ -13,7 +13,7 @@ from sqlite3 import Cursor
 
 
 class AirwayMarker(RecordBase):
-    primary: Primary
+    primary: Primary | None
     continuation: list[Continuation]
 
     def __init__(self, marker_partition: list[str]):

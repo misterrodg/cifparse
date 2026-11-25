@@ -7,7 +7,7 @@ from sqlite3 import Cursor
 
 
 class AlternateRecord(RecordBase):
-    primary: Primary
+    primary: Primary | None
 
     def __init__(self, alternate_record_line: str):
         self.primary = None

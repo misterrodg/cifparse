@@ -13,7 +13,7 @@ from sqlite3 import Cursor
 
 
 class HeliMSA(RecordBase):
-    primary: Primary
+    primary: Primary | None
     continuation: list[Continuation]
 
     def __init__(self, heli_msa_partition: list[str]):
