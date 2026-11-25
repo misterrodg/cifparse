@@ -1,4 +1,13 @@
-from cifparse.functions import *
+from cifparse.functions import (
+    field_52,
+    field_54,
+    field_55,
+    field_531,
+    field_532,
+    field_5141,
+    field_5142,
+    field_5143,
+)
 
 
 class BaseIndices:
