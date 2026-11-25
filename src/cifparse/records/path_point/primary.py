@@ -13,16 +13,16 @@ class Primary(Base):
     app_pd: str
     ltp_lat: float
     ltp_lon: float
-    ltp_ellipsoid_height: int
+    ltp_ellipsoid_height: float | None
     gpa: float
     fpap_lat: float
     fpap_lon: float
     course_width: float
     length_offset: int
-    path_point_tch: int
+    path_point_tch: float | None
     tch_ind: str
-    hal: str
-    val: str
+    hal: float | None
+    val: float | None
     crc: str
 
     def __init__(self):
