@@ -13,6 +13,10 @@ from .heli_waypoint.widths import w_pri, w_con, w_pla
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class HeliWaypoint(RecordBase):
     primary: Primary | None
@@ -81,7 +85,7 @@ class HeliWaypoints:
     def __init__(self, heli_waypoint_lines: list[str]):
         self.records = []
 
-        print(f"    Parsing Heli Terminal Waypoints")
+        logger.info("Parsing Heli Terminal Waypoints")
         heli_waypoint_partitioned = partition(heli_waypoint_lines, 0, 21)
         for heli_waypoint_partition in heli_waypoint_partitioned:
             heli_waypoint = HeliWaypoint(
@@ -101,7 +105,7 @@ class HeliWaypoints:
         planning = []
         planning_continuation = []
 
-        print(f"    Processing Heli Terminal Waypoints")
+        logger.info("Processing Heli Terminal Waypoints")
         for heli_waypoint in self.records:
             if heli_waypoint.has_primary():
                 primary.append(heli_waypoint.primary)

@@ -40,11 +40,14 @@ from .records.fir_uirs import FIRUIR, FIRUIRs
 from .records.restrictives import Restrictive, Restrictives
 
 
+import logging
 import os
 import re
 
 from datetime import datetime, timedelta
 from sqlite3 import connect
+
+logger = logging.getLogger(__name__)
 
 CYCLE_LENGTH_DAYS = 28
 
@@ -152,10 +155,10 @@ class CIFP:
     def _set_path(self, path: str) -> None:
         self._file_path = path
         if os.path.exists(self._file_path):
-            print(f"CIFP Parser :: Found CIFP file at: {path}")
+            logger.info(f"CIFP Parser :: Found CIFP file at: {path}")
             self._exists = True
         else:
-            print(
+            logger.info(
                 f"CIFP Parser :: Unable to find CIFP file at: {path} :: Interpreted as {path}"
             )
 

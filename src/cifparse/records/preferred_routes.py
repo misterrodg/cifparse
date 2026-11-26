@@ -12,6 +12,10 @@ from .preferred_route.widths import w_pri, w_con, w_tim
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class PreferredRoute(RecordBase):
     primary: Primary | None
@@ -61,7 +65,7 @@ class PreferredRoutes:
     def __init__(self, preferred_route_lines: list[str]):
         self.records = []
 
-        print("    Parsing Preferred Routes")
+        logger.info("Parsing Preferred Routes")
         preferred_route_partitioned = partition(preferred_route_lines, 0, 38)
         for preferred_route_partition in preferred_route_partitioned:
             preferred_route = PreferredRoute(preferred_route_partition)
@@ -78,7 +82,7 @@ class PreferredRoutes:
         continuation = []
         time = []
 
-        print("    Processing Preferred Routes")
+        logger.info("Processing Preferred Routes")
         for preferred_route in self.records:
             if preferred_route.has_primary():
                 primary.append(preferred_route.primary)

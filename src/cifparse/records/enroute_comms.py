@@ -12,6 +12,10 @@ from .enroute_comm.widths import w_pri, w_com, w_tim
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class EnrouteComm(RecordBase):
     primary: Primary | None
@@ -61,7 +65,7 @@ class EnrouteComms:
     def __init__(self, enroute_comm_lines: list[str]):
         self.records = []
 
-        print("    Parsing Enroute Comms")
+        logger.info("Parsing Enroute Comms")
         enroute_comm_partitioned = partition(enroute_comm_lines, 0, 55)
         for enroute_comm_partition in enroute_comm_partitioned:
             enroute_comm = EnrouteComm(enroute_comm_partition)
@@ -78,7 +82,7 @@ class EnrouteComms:
         combined = []
         time = []
 
-        print("    Processing Enroute Comms")
+        logger.info("Processing Enroute Comms")
         for enroute_comm in self.records:
             if enroute_comm.has_primary():
                 primary.append(enroute_comm.primary)

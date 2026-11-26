@@ -13,6 +13,10 @@ from .airway_point.widths import w_pri, w_con, w_pla
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class AirwayPoint(RecordBase):
     primary: Primary | None
@@ -79,7 +83,7 @@ class AirwayPoints:
     def __init__(self, airway_lines: list[str]):
         self.records = []
 
-        print("    Parsing Airway Points")
+        logger.info("Parsing Airway Points")
         airway_partitioned = partition(airway_lines, 0, 38)
         for airway_partition in airway_partitioned:
             airway = AirwayPoint(airway_partition)
@@ -97,7 +101,7 @@ class AirwayPoints:
         planning = []
         planning_continuation = []
 
-        print("    Processing Airway Points")
+        logger.info("Processing Airway Points")
         for airway in self.records:
             if airway.has_primary():
                 primary.append(airway.primary)

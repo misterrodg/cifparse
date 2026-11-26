@@ -11,6 +11,10 @@ from .msa.widths import w_pri, w_con
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class MSA(RecordBase):
     primary: Primary | None
@@ -51,7 +55,7 @@ class MSAs:
     def __init__(self, msa_lines: list[str]):
         self.records = []
 
-        print("    Parsing MSAs")
+        logger.info("Parsing MSAs")
         msa_partitioned = partition(msa_lines, 6, 23)
         for msa_partition in msa_partitioned:
             msa = MSA(msa_partition)
@@ -67,7 +71,7 @@ class MSAs:
         primary = []
         continuation = []
 
-        print("    Processing MSAs")
+        logger.info("Processing MSAs")
         for msa in self.records:
             if msa.has_primary():
                 primary.append(msa.primary)

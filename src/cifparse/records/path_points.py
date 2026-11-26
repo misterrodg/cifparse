@@ -11,6 +11,10 @@ from .path_point.widths import w_pri, w_con
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class PathPoint(RecordBase):
     primary: Primary | None
@@ -51,7 +55,7 @@ class PathPoints:
     def __init__(self, path_point_lines: list[str]):
         self.records = []
 
-        print("    Parsing Path Points")
+        logger.info("Parsing Path Points")
         path_point_partitioned = partition(path_point_lines, 0, 26)
         for path_point_partition in path_point_partitioned:
             path_point = PathPoint(path_point_partition)
@@ -67,7 +71,7 @@ class PathPoints:
         primary = []
         continuation = []
 
-        print("    Processing Path Points")
+        logger.info("Processing Path Points")
         for navaid in self.records:
             if navaid.has_primary():
                 primary.append(navaid.primary)

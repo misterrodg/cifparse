@@ -13,6 +13,10 @@ from .airport.widths import w_pri, w_con, w_pla
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class Airport(RecordBase):
     primary: Primary | None
@@ -79,7 +83,7 @@ class Airports:
     def __init__(self, airport_lines: list[str]):
         self.records = []
 
-        print("    Parsing Airports")
+        logger.info("Parsing Airports")
         airport_partitioned = partition(airport_lines, 0, 21)
         for airport_partition in airport_partitioned:
             airport = Airport(airport_partition)
@@ -97,7 +101,7 @@ class Airports:
         planning = []
         planning_continuation = []
 
-        print("    Processing Airports")
+        logger.info("Processing Airports")
         for airport in self.records:
             if airport.has_primary():
                 primary.append(airport.primary)

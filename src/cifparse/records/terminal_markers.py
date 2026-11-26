@@ -11,6 +11,10 @@ from .terminal_marker.widths import w_pri, w_con
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class TerminalMarker(RecordBase):
     primary: Primary | None
@@ -51,7 +55,7 @@ class TerminalMarkers:
     def __init__(self, marker_lines: list[str]):
         self.records = []
 
-        print("    Parsing Terminal Markers")
+        logger.info("Parsing Terminal Markers")
         marker_partitioned = partition(marker_lines, 0, 21)
         for marker_partition in marker_partitioned:
             marker = TerminalMarker(marker_partition)
@@ -61,7 +65,7 @@ class TerminalMarkers:
         primary = []
         continuation = []
 
-        print("    Processing Terminal Markers")
+        logger.info("Processing Terminal Markers")
         for marker in self.records:
             if marker.has_primary():
                 primary.append(marker.primary)

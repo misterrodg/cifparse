@@ -13,6 +13,10 @@ from .heliport.widths import w_pri, w_con, w_pla
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class Heliport(RecordBase):
     primary: Primary | None
@@ -79,7 +83,7 @@ class Heliports:
     def __init__(self, heliport_lines: list[str]):
         self.records = []
 
-        print("    Parsing Heliports")
+        logger.info("Parsing Heliports")
         heliport_partitioned = partition(heliport_lines, 0, 21)
         for heliport_partition in heliport_partitioned:
             heliport = Heliport(heliport_partition)
@@ -97,7 +101,7 @@ class Heliports:
         planning = []
         planning_continuation = []
 
-        print("    Processing Heliports")
+        logger.info("Processing Heliports")
         for heliport in self.records:
             if heliport.has_primary():
                 primary.append(heliport.primary)

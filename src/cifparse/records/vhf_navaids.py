@@ -15,6 +15,10 @@ from .vhf_navaid.widths import w_pri, w_con, w_sim, w_pla, w_lim
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class VHFNavaid(RecordBase):
     primary: Primary | None
@@ -101,7 +105,7 @@ class VHFNavaids:
     def __init__(self, vhf_navaid_lines: list[str]):
         self.records = []
 
-        print("    Parsing VHF Navaids")
+        logger.info("Parsing VHF Navaids")
         vhf_navaid_partitioned = partition(vhf_navaid_lines, 0, 21)
         for vhf_navaid_partition in vhf_navaid_partitioned:
             vhf_navaid = VHFNavaid(vhf_navaid_partition)
@@ -121,7 +125,7 @@ class VHFNavaids:
         planning_continuation = []
         limitation = []
 
-        print("    Processing VHF Navaids")
+        logger.info("Processing VHF Navaids")
         for navaid in self.records:
             if navaid.has_primary():
                 primary.append(navaid.primary)

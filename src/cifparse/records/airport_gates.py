@@ -11,6 +11,10 @@ from .airport_gate.widths import w_pri, w_con
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class Gate(RecordBase):
     primary: Primary | None
@@ -51,7 +55,7 @@ class Gates:
     def __init__(self, gate_lines: list[str]):
         self.records = []
 
-        print("    Parsing Gates")
+        logger.info("Parsing Gates")
         gate_partitioned = partition(gate_lines, 0, 21)
         for gate_partition in gate_partitioned:
             gate = Gate(gate_partition)
@@ -67,7 +71,7 @@ class Gates:
         primary = []
         continuation = []
 
-        print("    Processing Gates")
+        logger.info("Processing Gates")
         for gate in self.records:
             if gate.has_primary():
                 primary.append(gate.primary)

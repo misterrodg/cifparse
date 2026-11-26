@@ -5,6 +5,10 @@ from .company_route.primary import Primary
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class CompanyRoute(RecordBase):
     primary: Primary | None
@@ -31,7 +35,7 @@ class CompanyRoutes:
     def __init__(self, company_route_lines: list[str]):
         self.records = []
 
-        print("    Parsing Company Routes")
+        logger.info("Parsing Company Routes")
         for company_route_line in company_route_lines:
             company_route = CompanyRoute(company_route_line)
             self.records.append(company_route)
@@ -45,7 +49,7 @@ class CompanyRoutes:
     def to_db(self, db_cursor: Cursor) -> None:
         primary = []
 
-        print("    Processing Company Routes")
+        logger.info("Processing Company Routes")
         for company_route in self.records:
             if company_route.has_primary():
                 primary.append(company_route.primary)

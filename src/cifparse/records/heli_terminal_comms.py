@@ -12,6 +12,10 @@ from .heli_terminal_comm.widths import w_pri, w_con, w_tim
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class HeliTerminalComm(RecordBase):
     primary: Primary | None
@@ -61,7 +65,7 @@ class HeliTerminalComms:
     def __init__(self, heli_terminal_comm_lines: list[str]):
         self.records = []
 
-        print("    Parsing Heli Terminal Comms")
+        logger.info("Parsing Heli Terminal Comms")
         heli_terminal_comm_partitioned = partition(heli_terminal_comm_lines, 0, 25)
         for heli_terminal_comm_partition in heli_terminal_comm_partitioned:
             heli_terminal_comm = HeliTerminalComm(heli_terminal_comm_partition)
@@ -78,7 +82,7 @@ class HeliTerminalComms:
         continuation = []
         time = []
 
-        print("    Processing Heli Terminal Comms")
+        logger.info("Processing Heli Terminal Comms")
         for heli_terminal_comm in self.records:
             if heli_terminal_comm.has_primary():
                 primary.append(heli_terminal_comm.primary)

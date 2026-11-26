@@ -14,6 +14,10 @@ from .ndb_navaid.widths import w_pri, w_con, w_sim, w_pla
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class NDBNavaid(RecordBase):
     primary: Primary | None
@@ -90,7 +94,7 @@ class NDBNavaids:
     def __init__(self, ndb_navaid_lines: list[str]):
         self.records = []
 
-        print("    Parsing NDB Navaids")
+        logger.info("Parsing NDB Navaids")
         ndb_navaid_partitioned = partition(ndb_navaid_lines, 0, 21)
         for ndb_navaid_partition in ndb_navaid_partitioned:
             ndb_navaid = NDBNavaid(ndb_navaid_partition)
@@ -109,7 +113,7 @@ class NDBNavaids:
         planning = []
         planning_continuation = []
 
-        print("    Processing NDB Navaids")
+        logger.info("Processing NDB Navaids")
         for navaid in self.records:
             if navaid.has_primary():
                 primary.append(navaid.primary)

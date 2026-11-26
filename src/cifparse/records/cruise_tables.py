@@ -5,6 +5,10 @@ from .cruise_table.primary import Primary
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class CruiseTable(RecordBase):
     primary: Primary | None
@@ -31,7 +35,7 @@ class CruiseTables:
     def __init__(self, cruise_table_lines: list[str]):
         self.records = []
 
-        print("    Parsing Cruise Tables")
+        logger.info("Parsing Cruise Tables")
         for cruise_table_line in cruise_table_lines:
             cruise_table = CruiseTable(cruise_table_line)
             self.records.append(cruise_table)
@@ -45,7 +49,7 @@ class CruiseTables:
     def to_db(self, db_cursor: Cursor) -> None:
         primary = []
 
-        print("    Processing Cruise Tables")
+        logger.info("Processing Cruise Tables")
         for cruise_table in self.records:
             if cruise_table.has_primary():
                 primary.append(cruise_table.primary)

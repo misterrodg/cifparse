@@ -9,6 +9,10 @@ from .section.section_r import SectionR
 from .section.section_t import SectionT
 from .section.section_u import SectionU
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class Sections:
     header_lines: list[str]
@@ -89,7 +93,7 @@ class Sections:
 
         header_count = len(self.header_lines)
         header_line = f" ({header_count} header lines) " if header_count > 0 else " "
-        print(
+        logger.info(
             f"\n    Found {len(record_lines)} records{header_line}in {line_count} lines.\n"
         )
 

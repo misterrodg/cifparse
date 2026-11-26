@@ -14,6 +14,10 @@ from .procedure.widths import w_pri, w_con, w_sim, w_pla
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class ProcedurePoint(RecordBase):
     primary: Primary | None
@@ -90,7 +94,7 @@ class ProcedurePoints:
     def __init__(self, planning_lines: list[str]):
         self.records = []
 
-        print("    Parsing Procedure Points")
+        logger.info("Parsing Procedure Points")
         procedure_partitioned = partition(planning_lines, 0, 38)
         for procedure_partition in procedure_partitioned:
             procedure = ProcedurePoint(procedure_partition)
@@ -109,7 +113,7 @@ class ProcedurePoints:
         planning = []
         planning_continuation = []
 
-        print("    Processing Procedure Points")
+        logger.info("Processing Procedure Points")
         for procedure in self.records:
             if procedure.has_primary():
                 primary.append(procedure.primary)

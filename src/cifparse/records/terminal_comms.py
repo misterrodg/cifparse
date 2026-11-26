@@ -12,6 +12,10 @@ from .terminal_comm.widths import w_pri, w_con, w_tim
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class TerminalComm(RecordBase):
     primary: Primary | None
@@ -61,7 +65,7 @@ class TerminalComms:
     def __init__(self, terminal_comm_lines: list[str]):
         self.records = []
 
-        print("    Parsing Terminal Comms")
+        logger.info("Parsing Terminal Comms")
         terminal_comm_partitioned = partition(terminal_comm_lines, 0, 25)
         for terminal_comm_partition in terminal_comm_partitioned:
             terminal_comm = TerminalComm(terminal_comm_partition)
@@ -78,7 +82,7 @@ class TerminalComms:
         continuation = []
         time = []
 
-        print("    Processing Terminal Comms")
+        logger.info("Processing Terminal Comms")
         for terminal_comm in self.records:
             if terminal_comm.has_primary():
                 primary.append(terminal_comm.primary)

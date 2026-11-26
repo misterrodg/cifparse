@@ -12,6 +12,10 @@ from .runway.widths import w_pri, w_con, w_sim
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class Runway(RecordBase):
     primary: Primary | None
@@ -61,7 +65,7 @@ class Runways:
     def __init__(self, runway_lines: list[str]):
         self.records = []
 
-        print("    Parsing Runways")
+        logger.info("Parsing Runways")
         runway_partitioned = partition(runway_lines, 0, 21)
         for runway_partition in runway_partitioned:
             runway = Runway(runway_partition)
@@ -78,7 +82,7 @@ class Runways:
         continuation = []
         simulation = []
 
-        print("    Processing Runways")
+        logger.info("Processing Runways")
         for runway in self.records:
             if runway.has_primary():
                 primary.append(runway.primary)

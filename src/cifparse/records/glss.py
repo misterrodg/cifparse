@@ -11,6 +11,10 @@ from .gls.widths import w_pri, w_con
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class GLS(RecordBase):
     primary: Primary | None
@@ -51,7 +55,7 @@ class GLSs:
     def __init__(self, gls_lines: list[str]):
         self.records = []
 
-        print("    Parsing GLSs")
+        logger.info("Parsing GLSs")
         gls_partitioned = partition(gls_lines, 0, 21)
         for gls_partition in gls_partitioned:
             gls = GLS(gls_partition)
@@ -67,7 +71,7 @@ class GLSs:
         primary = []
         continuation = []
 
-        print("    Processing GLSs")
+        logger.info("Processing GLSs")
         for gls in self.records:
             if gls.has_primary():
                 primary.append(gls.primary)

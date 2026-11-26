@@ -12,6 +12,10 @@ from .restrictive.widths import w_pri, w_con, w_tim
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class Restrictive(RecordBase):
     primary: Primary | None
@@ -61,7 +65,7 @@ class Restrictives:
     def __init__(self, restrictive_lines: list[str]):
         self.records = []
 
-        print("    Parsing Restrictive Airspace")
+        logger.info("Parsing Restrictive Airspace")
         restrictive_partitioned = partition(restrictive_lines, 0, 24)
         for restrictive_partition in restrictive_partitioned:
             restrictive = Restrictive(restrictive_partition)
@@ -78,7 +82,7 @@ class Restrictives:
         continuation = []
         time = []
 
-        print("    Processing Restrictive Airspace")
+        logger.info("Processing Restrictive Airspace")
         for restrictive in self.records:
             if restrictive.has_primary():
                 primary.append(restrictive.primary)

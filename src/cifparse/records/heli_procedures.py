@@ -14,6 +14,10 @@ from .heli_procedure.widths import w_pri, w_con, w_sim, w_pla
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class HeliProcedure(RecordBase):
     primary: Primary | None
@@ -90,7 +94,7 @@ class HeliProcedures:
     def __init__(self, planning_lines: list[str]):
         self.records = []
 
-        print("    Parsing Heli Procedures")
+        logger.info("Parsing Heli Procedures")
         heli_procedure_partitioned = partition(planning_lines, 0, 38)
         for heli_procedure_partition in heli_procedure_partitioned:
             heli_procedure = HeliProcedure(heli_procedure_partition)
@@ -109,7 +113,7 @@ class HeliProcedures:
         planning = []
         planning_continuation = []
 
-        print("    Processing Heli Procedures")
+        logger.info("Processing Heli Procedures")
         for heli_procedure in self.records:
             if heli_procedure.has_primary():
                 primary.append(heli_procedure.primary)

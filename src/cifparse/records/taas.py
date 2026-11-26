@@ -11,6 +11,10 @@ from .taa.widths import w_pri, w_con
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class TAA(RecordBase):
     primary: Primary | None
@@ -51,7 +55,7 @@ class TAAs:
     def __init__(self, taa_lines: list[str]):
         self.records = []
 
-        print("    Parsing TAAs")
+        logger.info("Parsing TAAs")
         taa_partitioned = partition(taa_lines, 0, 38)
         for taa_partition in taa_partitioned:
             taa = TAA(taa_partition)
@@ -67,7 +71,7 @@ class TAAs:
         primary = []
         continuation = []
 
-        print("    Processing TAAs")
+        logger.info("Processing TAAs")
         for taa in self.records:
             if taa.has_primary():
                 primary.append(taa.primary)

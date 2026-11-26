@@ -12,6 +12,10 @@ from .loc_gs.widths import w_pri, w_con, w_sim
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class LOC_GS(RecordBase):
     primary: Primary | None
@@ -61,7 +65,7 @@ class LOC_GSs:
     def __init__(self, loc_gs_lines: list[str]):
         self.records = []
 
-        print("    Parsing LOC GS")
+        logger.info("Parsing LOC GS")
         loc_gs_partitioned = partition(loc_gs_lines, 0, 21)
         for loc_gs_partition in loc_gs_partitioned:
             loc_gs = LOC_GS(loc_gs_partition)
@@ -78,7 +82,7 @@ class LOC_GSs:
         continuation = []
         simulation = []
 
-        print("    Processing LOC GS")
+        logger.info("Processing LOC GS")
         for loc_gs in self.records:
             if loc_gs.has_primary():
                 primary.append(loc_gs.primary)

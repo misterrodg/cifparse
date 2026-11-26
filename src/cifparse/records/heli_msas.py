@@ -11,6 +11,10 @@ from .heli_msa.widths import w_pri, w_con
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class HeliMSA(RecordBase):
     primary: Primary | None
@@ -51,7 +55,7 @@ class HeliMSAs:
     def __init__(self, heli_msa_lines: list[str]):
         self.records = []
 
-        print("    Parsing Heli MSAs")
+        logger.info("Parsing Heli MSAs")
         heli_msa_partitioned = partition(heli_msa_lines, 0, 38)
         for heli_msa_partition in heli_msa_partitioned:
             heli_msa = HeliMSA(heli_msa_partition)
@@ -67,7 +71,7 @@ class HeliMSAs:
         primary = []
         continuation = []
 
-        print("    Processing Heli MSAs")
+        logger.info("Processing Heli MSAs")
         for heli_msa in self.records:
             if heli_msa.has_primary():
                 primary.append(heli_msa.primary)

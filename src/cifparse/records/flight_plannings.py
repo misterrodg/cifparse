@@ -12,6 +12,10 @@ from .flight_planning.widths import w_pri, w_con, w_tim
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class FlightPlanning(RecordBase):
     primary: Primary | None
@@ -61,7 +65,7 @@ class FlightPlannings:
     def __init__(self, flight_planning_lines: list[str]):
         self.records = []
 
-        print("    Parsing Flight Plannings")
+        logger.info("Parsing Flight Plannings")
         flight_planning_partitioned = partition(flight_planning_lines, 0, 69)
         for flight_planning_partition in flight_planning_partitioned:
             flight_planning = FlightPlanning(flight_planning_partition)
@@ -78,7 +82,7 @@ class FlightPlannings:
         continuation = []
         time = []
 
-        print("    Processing Flight Plannings")
+        logger.info("Processing Flight Plannings")
         for flight_planning in self.records:
             if flight_planning.has_primary():
                 primary.append(flight_planning.primary)

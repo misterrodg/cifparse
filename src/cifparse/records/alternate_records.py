@@ -5,6 +5,10 @@ from .alternate_record.primary import Primary
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class AlternateRecord(RecordBase):
     primary: Primary | None
@@ -31,7 +35,7 @@ class AlternateRecords:
     def __init__(self, alternate_record_lines: list[str]):
         self.records = []
 
-        print("    Parsing Alternate Records")
+        logger.info("Parsing Alternate Records")
         for alternate_record_line in alternate_record_lines:
             alternate_record = AlternateRecord(alternate_record_line)
             self.records.append(alternate_record)
@@ -45,7 +49,7 @@ class AlternateRecords:
     def to_db(self, db_cursor: Cursor) -> None:
         primary = []
 
-        print("    Processing Alternate Records")
+        logger.info("Processing Alternate Records")
         for alternate_record in self.records:
             if alternate_record.has_primary():
                 primary.append(alternate_record.primary)

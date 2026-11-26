@@ -11,6 +11,10 @@ from .mls.widths import w_pri, w_con
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class MLS(RecordBase):
     primary: Primary | None
@@ -51,7 +55,7 @@ class MLSs:
     def __init__(self, mls_lines: list[str]):
         self.records = []
 
-        print("    Parsing MLSs")
+        logger.info("Parsing MLSs")
         mls_partitioned = partition(mls_lines, 0, 21)
         for mls_partition in mls_partitioned:
             mls = MLS(mls_partition)
@@ -67,7 +71,7 @@ class MLSs:
         primary = []
         continuation = []
 
-        print("    Processing MLSs")
+        logger.info("Processing MLSs")
         for mls in self.records:
             if mls.has_primary():
                 primary.append(mls.primary)

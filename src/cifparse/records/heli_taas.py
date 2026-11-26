@@ -11,6 +11,10 @@ from .heli_taa.widths import w_pri, w_con
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class HeliTAA(RecordBase):
     primary: Primary | None
@@ -51,7 +55,7 @@ class HeliTAAs:
     def __init__(self, heli_taa_lines: list[str]):
         self.records = []
 
-        print("    Parsing Heli TAAs")
+        logger.info("Parsing Heli TAAs")
         heli_taa_partitioned = partition(heli_taa_lines, 0, 38)
         for heli_taa_partition in heli_taa_partitioned:
             heli_taa = HeliTAA(heli_taa_partition)
@@ -67,7 +71,7 @@ class HeliTAAs:
         primary = []
         continuation = []
 
-        print("    Processing Heli TAAs")
+        logger.info("Processing Heli TAAs")
         for heli_taa in self.records:
             if heli_taa.has_primary():
                 primary.append(heli_taa.primary)

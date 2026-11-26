@@ -11,6 +11,10 @@ from .controlled.widths import w_pri, w_tim
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class Controlled(RecordBase):
     primary: Primary | None
@@ -51,7 +55,7 @@ class Controlleds:
     def __init__(self, controlled_lines: list[str]):
         self.records = []
 
-        print("    Parsing Controlled Airspace")
+        logger.info("Parsing Controlled Airspace")
         controlled_partitioned = partition(controlled_lines, 0, 24)
         for controlled_partition in controlled_partitioned:
             controlled = Controlled(controlled_partition)
@@ -67,7 +71,7 @@ class Controlleds:
         primary = []
         time = []
 
-        print("    Processing Controlled Airspace")
+        logger.info("Processing Controlled Airspace")
         for controlled in self.records:
             if controlled.has_primary():
                 primary.append(controlled.primary)

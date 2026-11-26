@@ -13,6 +13,10 @@ from .waypoint.widths import w_pri, w_con, w_pla
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class Waypoint(RecordBase):
     primary: Primary | None
@@ -83,7 +87,7 @@ class Waypoints:
         self.records = []
         self.is_terminal = is_terminal
 
-        print(f"    Parsing {"Terminal " if self.is_terminal else ""}Waypoints")
+        logger.info(f"Parsing {"Terminal " if self.is_terminal else ""}Waypoints")
         waypoint_partitioned = partition(waypoint_lines, 0, 21)
         for waypoint_partition in waypoint_partitioned:
             waypoint = Waypoint(waypoint_partition, self.is_terminal)
@@ -101,7 +105,7 @@ class Waypoints:
         planning = []
         planning_continuation = []
 
-        print(f"    Processing {"Terminal " if self.is_terminal else ""}Waypoints")
+        logger.info(f"Processing {"Terminal " if self.is_terminal else ""}Waypoints")
         for waypoint in self.records:
             if waypoint.has_primary():
                 primary.append(waypoint.primary)

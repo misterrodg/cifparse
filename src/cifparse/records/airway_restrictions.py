@@ -16,6 +16,10 @@ from .airway_restriction.widths import w_aex, w_cru, w_clo, w_not
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class AirwayRestriction(RestrictionBase):
     alt_exc_primary: AltExcPrimary
@@ -109,7 +113,7 @@ class AirwayRestrictions:
     def __init__(self, airway_restriction_lines: list[str]):
         self.records = []
 
-        print("    Parsing Airway Restrictions")
+        logger.info("Parsing Airway Restrictions")
         airway_restriction_partitioned = partition(airway_restriction_lines, 0, 17)
         for airway_restriction_partition in airway_restriction_partitioned:
             airway_restriction = AirwayRestriction(airway_restriction_partition)
@@ -130,7 +134,7 @@ class AirwayRestrictions:
         note_primary = []
         note_continuation = []
 
-        print("    Processing Airway Restrictions")
+        logger.info("Processing Airway Restrictions")
         for airway_restriction in self.records:
             if airway_restriction.has_alt_exc_primary():
                 alt_exc_primary.append(airway_restriction.alt_exc_primary)

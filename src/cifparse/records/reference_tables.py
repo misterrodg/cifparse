@@ -11,6 +11,10 @@ from .reference_table.widths import w_pri, w_con
 
 from sqlite3 import Cursor
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class ReferenceTable(RecordBase):
     primary: Primary | None
@@ -51,7 +55,7 @@ class ReferenceTables:
     def __init__(self, reference_table_lines: list[str]):
         self.records = []
 
-        print("    Parsing Reference Tables")
+        logger.info("Parsing Reference Tables")
         reference_table_partitioned = partition(reference_table_lines, 0, 38)
         for reference_table_partition in reference_table_partitioned:
             reference_table = ReferenceTable(reference_table_partition)
@@ -67,7 +71,7 @@ class ReferenceTables:
         primary = []
         continuation = []
 
-        print("    Processing Reference Tables")
+        logger.info("Processing Reference Tables")
         for reference_table in self.records:
             if reference_table.has_primary():
                 primary.append(reference_table.primary)
