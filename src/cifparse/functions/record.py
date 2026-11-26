@@ -280,7 +280,7 @@ def field_533(string: str) -> str | None:
     return _string_or_none(string.strip())
 
 
-def field_534(string: str, type: str) -> float | None:
+def field_534(string: str, navaid_type: str) -> float | None:
     """
     VOR/NDB Frequency
 
@@ -288,9 +288,9 @@ def field_534(string: str, type: str) -> float | None:
     """
     if _check_empty_string(string) or not string.isnumeric():
         return None
-    if type == "VOR":
+    if navaid_type == "VOR":
         return _get_scaled_magnitude(string, -2)
-    if type == "NDB":
+    if navaid_type == "NDB":
         return _get_scaled_magnitude(string, -1)
     return None
 
@@ -666,15 +666,15 @@ def field_5102(string: str) -> str | None:
     return _string_or_none(string)
 
 
-def field_5103(string: str, type: str) -> float | None:
+def field_5103(string: str, freq_type: str) -> float | None:
     """
     Communication Frequency
 
     REQUIRES TYPE
     """
-    if type in ["H", "U"]:
+    if freq_type in ["H", "U"]:
         return _get_scaled_magnitude(string, -2)
-    if type in ["V", "C"]:
+    if freq_type in ["V", "C"]:
         return _get_scaled_magnitude(string, -3)
     return None
 
@@ -1468,7 +1468,7 @@ def field_5264(string: str) -> float | None:
     return _get_scaled_magnitude(string, -1)
 
 
-def field_5265(string: str, type: str) -> float | None:
+def field_5265(string: str, tch_type: str) -> float | None:
     """
     Path Point TCH
 
@@ -1476,9 +1476,9 @@ def field_5265(string: str, type: str) -> float | None:
     """
     if _check_empty_string(string) or not string.isnumeric():
         return None
-    if type == "F":
+    if tch_type == "F":
         return _get_scaled_magnitude(string, -1)
-    if type == "M":
+    if tch_type == "M":
         return _get_scaled_magnitude(string, -2)
     return None
 
