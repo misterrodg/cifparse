@@ -1,4 +1,4 @@
-from cifparse.functions import (
+from cifparse.functions.record import (
     field_52,
     field_53,
     field_54,
