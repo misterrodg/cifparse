@@ -1,7 +1,7 @@
 from cifparse.functions.field import extract_field
 from cifparse.functions.records import partition
 
-from .appl_table import a_table
+from .appl_type import ApplicationType as a_type
 from .record_base import RecordBase
 from .table_base import process_table
 
@@ -32,7 +32,7 @@ class Controlled(RecordBase):
                 continue
             else:
                 application = extract_field(line, w_tim.application)
-                if application == a_table.time:
+                if application == a_type.TIME:
                     time = Time()
                     self.time.append(time.from_line(line))
                     continue

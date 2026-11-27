@@ -1,7 +1,7 @@
 from cifparse.functions.field import extract_field
 from cifparse.functions.records import partition
 
-from .rest_type_table import rt_table
+from .restriction_type import RestrictionType as r_table
 from .restriction_base import RestrictionBase
 from .table_base import process_table
 
@@ -42,7 +42,7 @@ class AirwayRestriction(RestrictionBase):
 
         for line in airway_restriction_partition:
             rest_type = extract_field(line, w_aex.rest_type)
-            if rest_type == rt_table.altitude_exclusion:
+            if rest_type == r_table.ALTITUDE_EXCLUSION:
                 cont_rec_no = extract_field(line, w_aex.cont_rec_no)
                 if cont_rec_no in [0, 1]:
                     alt_exc_primary = AltExcPrimary()
@@ -54,7 +54,7 @@ class AirwayRestriction(RestrictionBase):
                         alt_exc_continuation.from_line(line)
                     )
                     continue
-            if rest_type == rt_table.cruising_table:
+            if rest_type == r_table.CRUISING_TABLE:
                 cont_rec_no = extract_field(line, w_cru.cont_rec_no)
                 if cont_rec_no in [0, 1]:
                     cruise_primary = CruisePrimary()
@@ -64,13 +64,13 @@ class AirwayRestriction(RestrictionBase):
                     cruise_continuation = CruiseContinuation()
                     self.cruise_continuation.append(cruise_continuation.from_line(line))
                     continue
-            if rest_type == rt_table.seasonal_restriction:
+            if rest_type == r_table.SEASONAL_RESTRICTION:
                 cont_rec_no = extract_field(line, w_clo.cont_rec_no)
                 if cont_rec_no in [0, 1]:
                     closure_primary = ClosurePrimary()
                     self.closure_primary = closure_primary.from_line(line)
                     continue
-            if rest_type == rt_table.note_restriction:
+            if rest_type == r_table.NOTE_RESTRICTION:
                 cont_rec_no = extract_field(line, w_not.cont_rec_no)
                 if cont_rec_no in [0, 1]:
                     note_primary = NotePrimary()
