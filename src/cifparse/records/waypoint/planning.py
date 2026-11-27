@@ -51,16 +51,3 @@ class Planning(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "application": self.application,
-            "fir_ident": self.fir_ident,
-            "uir_ident": self.uir_ident,
-            "se_ind": self.se_ind,
-            "se_date": self.se_date,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

@@ -16,9 +16,8 @@ class TableBase(ABC):
     def ordered_fields(self) -> list:
         pass
 
-    @abstractmethod
     def to_dict(self) -> dict:
-        pass
+        return {f: getattr(self, f) for f in self.ordered_fields()}
 
     def get_fields(self, include_types: bool = False) -> list:
         fields = self.ordered_fields()

@@ -61,7 +61,7 @@ class Primary(Base):
         self.enrt_alt_ref = extract_field(line, w_pri.enrt_alt_ref)
         return self
 
-    def ordered_fields(self) -> dict:
+    def ordered_fields(self) -> list:
         result = []
         result.extend(super().ordered_leading())
         result.extend(
@@ -85,25 +85,3 @@ class Primary(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "via": self.via,
-            "path_id": self.path_id,
-            "path_area": self.path_area,
-            "to_1": self.to_1,
-            "to_region_1": self.to_region_1,
-            "to_sec_code_1": self.to_sec_code_1,
-            "to_sub_code_1": self.to_sub_code_1,
-            "runway_transition": self.runway_transition,
-            "enroute_transition": self.enroute_transition,
-            "cruise_altitude": self.cruise_altitude,
-            "term_alt_ref": self.term_alt_ref,
-            "term_alt_region": self.term_alt_region,
-            "alt_dist": self.alt_dist,
-            "cost_index": self.cost_index,
-            "enrt_alt_ref": self.enrt_alt_ref,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

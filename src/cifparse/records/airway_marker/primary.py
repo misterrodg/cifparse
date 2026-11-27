@@ -51,7 +51,7 @@ class Primary(Base):
 
         return self
 
-    def ordered_fields(self) -> dict:
+    def ordered_fields(self) -> list:
         result = []
         result.extend(super().ordered_leading())
         result.extend(
@@ -71,21 +71,3 @@ class Primary(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "marker_code": self.marker_code,
-            "shape": self.shape,
-            "environment_id": self.environment_id,
-            "lat": self.lat,
-            "lon": self.lon,
-            "true_bearing": self.true_bearing,
-            "mag_var": self.mag_var,
-            "fac_elev": self.fac_elev,
-            "datum_code": self.datum_code,
-            "marker_name": self.marker_name,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

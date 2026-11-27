@@ -55,7 +55,7 @@ class Primary(Base):
         self.fac_elev = extract_field(line, w_pri.fac_elev)
         return self
 
-    def ordered_fields(self) -> dict:
+    def ordered_fields(self) -> list:
         result = []
         result.extend(super().ordered_leading())
         result.extend(
@@ -77,23 +77,3 @@ class Primary(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "frequency": self.frequency,
-            "runway_id": self.runway_id,
-            "marker_lat": self.marker_lat,
-            "marker_lon": self.marker_lon,
-            "true_bearing": self.true_bearing,
-            "locator_lat": self.locator_lat,
-            "locator_lon": self.locator_lon,
-            "locator_class": self.locator_class,
-            "locator_fac_char": self.locator_fac_char,
-            "locator_id": self.locator_id,
-            "mag_var": self.mag_var,
-            "fac_elev": self.fac_elev,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

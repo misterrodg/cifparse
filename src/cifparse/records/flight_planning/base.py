@@ -151,49 +151,8 @@ class Base(TableBase):
             "cycle_data",
         ]
 
-    def ordered_fields(self) -> dict:
+    def ordered_fields(self) -> list:
         result = []
         result.extend(self.ordered_leading())
         result.extend(self.ordered_trailing())
         return result
-
-    def get_leading_dict(self) -> dict:
-        return {
-            "st": self.st,
-            "area": self.area,
-            "sec_code": self.sec_code,
-            "airport_id": self.airport_id,
-            "airport_region": self.airport_region,
-            "sub_code": self.sub_code,
-            "procedure_id": self.procedure_id,
-            "procedure_type": self.procedure_type,
-            "runway_transition_id": self.runway_transition_id,
-            "runway_transition_point": self.runway_transition_point,
-            "runway_transition_region": self.runway_transition_region,
-            "runway_transition_sec_code": self.runway_transition_sec_code,
-            "runway_transition_sub_code": self.runway_transition_sub_code,
-            "runway_transition_atd": self.runway_transition_atd,
-            "common_point": self.common_point,
-            "common_point_region": self.common_point_region,
-            "common_point_sec_code": self.common_point_sec_code,
-            "common_point_sub_code": self.common_point_sub_code,
-            "common_point_atd": self.common_point_atd,
-            "enroute_transition_id": self.enroute_transition_id,
-            "enroute_transition_point": self.enroute_transition_point,
-            "enroute_transition_region": self.enroute_transition_region,
-            "enroute_transition_sec_code": self.enroute_transition_sec_code,
-            "enroute_transition_sub_code": self.enroute_transition_sub_code,
-            "enroute_transition_atd": self.enroute_transition_atd,
-            "seq_no": self.seq_no,
-        }
-
-    def get_trailing_dict(self) -> dict:
-        return {
-            "record_number": self.record_number,
-            "cycle_data": self.cycle_data,
-        }
-
-    def to_dict(self) -> dict:
-        leading = self.get_leading_dict()
-        trailing = self.get_trailing_dict()
-        return {**leading, **trailing}

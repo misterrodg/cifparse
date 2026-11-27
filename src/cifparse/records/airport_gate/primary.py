@@ -41,14 +41,3 @@ class Primary(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "lat": self.lat,
-            "lon": self.lon,
-            "gate_name": self.gate_name,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

@@ -15,12 +15,5 @@ class Primary(TableBase):
     def __repr__(self):
         return f"{self.__class__.__name__}: {self.cycle_id}, {self.valid_from}, {self.valid_to}"
 
-    def ordered_fields(self) -> dict:
+    def ordered_fields(self) -> list:
         return ["cycle_id", "valid_from", "valid_to"]
-
-    def to_dict(self) -> dict:
-        return {
-            "cycle_id": self.cycle_id,
-            "valid_from": self.valid_from,
-            "valid_to": self.valid_to,
-        }

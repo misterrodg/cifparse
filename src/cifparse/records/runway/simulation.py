@@ -34,7 +34,7 @@ class Simulation(Base):
         self.tdz_elev = extract_field(line, w_sim.tdz_elev)
         return self
 
-    def ordered_fields(self) -> dict:
+    def ordered_fields(self) -> list:
         result = []
         result.extend(super().ordered_leading())
         result.extend(
@@ -49,16 +49,3 @@ class Simulation(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "application": self.application,
-            "true_bearing": self.true_bearing,
-            "source": self.source,
-            "location": self.location,
-            "tdz_elev": self.tdz_elev,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

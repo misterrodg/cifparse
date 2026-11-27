@@ -93,27 +93,3 @@ class Primary(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "level": self.level,
-            "time_zone": self.time_zone,
-            "notam": self.notam,
-            "boundary_via": self.boundary_via,
-            "lat": self.lat,
-            "lon": self.lon,
-            "arc_lat": self.arc_lat,
-            "arc_lon": self.arc_lon,
-            "arc_dist": self.arc_dist,
-            "arc_bearing": self.arc_bearing,
-            "rnp": self.rnp,
-            "lower_limit": self.lower_limit,
-            "lower_unit": self.lower_unit,
-            "upper_limit": self.upper_limit,
-            "upper_unit": self.upper_unit,
-            "airspace_name": self.airspace_name,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

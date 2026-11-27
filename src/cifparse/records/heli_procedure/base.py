@@ -87,37 +87,8 @@ class Base(TableBase):
             "cycle_data",
         ]
 
-    def ordered_fields(self) -> dict:
+    def ordered_fields(self) -> list:
         result = []
         result.extend(self.ordered_leading())
         result.extend(self.ordered_trailing())
         return result
-
-    def get_leading_dict(self) -> dict:
-        return {
-            "st": self.st,
-            "area": self.area,
-            "sec_code": self.sec_code,
-            "fac_id": self.fac_id,
-            "fac_region": self.fac_region,
-            "fac_sub_code": self.fac_sub_code,
-            "procedure_id": self.procedure_id,
-            "procedure_type": self.procedure_type,
-            "transition_id": self.transition_id,
-            "seq_no": self.seq_no,
-            "fix_id": self.fix_id,
-            "fix_region": self.fix_region,
-            "fix_sec_code": self.fix_sec_code,
-            "fix_sub_code": self.fix_sub_code,
-        }
-
-    def get_trailing_dict(self) -> dict:
-        return {
-            "record_number": self.record_number,
-            "cycle_data": self.cycle_data,
-        }
-
-    def to_dict(self) -> dict:
-        leading = self.get_leading_dict()
-        trailing = self.get_trailing_dict
-        return {**leading, **trailing}

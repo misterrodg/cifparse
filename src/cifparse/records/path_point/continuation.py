@@ -57,18 +57,3 @@ class Continuation(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "application": self.application,
-            "fpap_ell_hgt": self.fpap_ell_hgt,
-            "fpap_ort_hgt": self.fpap_ort_hgt,
-            "ltp_ort_hgt": self.ltp_ort_hgt,
-            "app_type_id": self.app_type_id,
-            "gnss_ch_no": self.gnss_ch_no,
-            "hpc": self.hpc,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

@@ -103,29 +103,3 @@ class Primary(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "route_ind": self.route_ind,
-            "sbas_spi": self.sbas_spi,
-            "ref_path_data_sel": self.ref_path_data_sel,
-            "ref_path_data_id": self.ref_path_data_id,
-            "app_pd": self.app_pd,
-            "ltp_lat": self.ltp_lat,
-            "ltp_lon": self.ltp_lon,
-            "ltp_ellipsoid_height": self.ltp_ellipsoid_height,
-            "gpa": self.gpa,
-            "fpap_lat": self.fpap_lat,
-            "fpap_lon": self.fpap_lon,
-            "course_width": self.course_width,
-            "length_offset": self.length_offset,
-            "path_point_tch": self.path_point_tch,
-            "tch_ind": self.tch_ind,
-            "hal": self.hal,
-            "val": self.val,
-            "crc": self.crc,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

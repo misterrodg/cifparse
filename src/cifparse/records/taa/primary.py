@@ -105,30 +105,3 @@ class Primary(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "mag_true": self.mag_true,
-            "radius_1": self.radius_1,
-            "bearing_1": self.bearing_1,
-            "min_alt_1": self.min_alt_1,
-            "radius_2": self.radius_2,
-            "bearing_2": self.bearing_2,
-            "min_alt_2": self.min_alt_2,
-            "radius_3": self.radius_3,
-            "bearing_3": self.bearing_3,
-            "min_alt_3": self.min_alt_3,
-            "radius_4": self.radius_4,
-            "bearing_4": self.bearing_4,
-            "min_alt_4": self.min_alt_4,
-            "radius_5": self.radius_5,
-            "bearing_5": self.bearing_5,
-            "min_alt_5": self.min_alt_5,
-            "radius_6": self.radius_6,
-            "bearing_6": self.bearing_6,
-            "min_alt_6": self.min_alt_6,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

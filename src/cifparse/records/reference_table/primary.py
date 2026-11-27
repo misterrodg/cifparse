@@ -55,7 +55,7 @@ class Primary(Base):
         self.et_ind_6 = extract_field(line, w_pri.et_ind_6)
         return self
 
-    def ordered_fields(self) -> dict:
+    def ordered_fields(self) -> list:
         result = []
         result.extend(super().ordered_leading())
         result.extend(
@@ -77,23 +77,3 @@ class Primary(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "pref_route_id_1": self.pref_route_id_1,
-            "et_ind_1": self.et_ind_1,
-            "pref_route_id_2": self.pref_route_id_2,
-            "et_ind_2": self.et_ind_2,
-            "pref_route_id_3": self.pref_route_id_3,
-            "et_ind_3": self.et_ind_3,
-            "pref_route_id_4": self.pref_route_id_4,
-            "et_ind_4": self.et_ind_4,
-            "pref_route_id_5": self.pref_route_id_5,
-            "et_ind_5": self.et_ind_5,
-            "pref_route_id_6": self.pref_route_id_6,
-            "et_ind_6": self.et_ind_6,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

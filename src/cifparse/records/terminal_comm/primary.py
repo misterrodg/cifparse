@@ -131,37 +131,3 @@ class Primary(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "serv_ind": self.serv_ind,
-            "radar": self.radar,
-            "modulation": self.modulation,
-            "sig_em": self.sig_em,
-            "lat": self.lat,
-            "lon": self.lon,
-            "mag_var": self.mag_var,
-            "fac_elev": self.fac_elev,
-            "h24_ind": self.h24_ind,
-            "sector": self.sector,
-            "alt_desc": self.alt_desc,
-            "alt_1": self.alt_1,
-            "fl_1": self.fl_1,
-            "alt_2": self.alt_2,
-            "fl_2": self.fl_2,
-            "sector_fac": self.sector_fac,
-            "sector_region": self.sector_region,
-            "sector_sec_code": self.sector_sec_code,
-            "sector_sub_code": self.sector_sub_code,
-            "dist_desc": self.dist_desc,
-            "comm_dist": self.comm_dist,
-            "remote_fac": self.remote_fac,
-            "remote_region": self.remote_region,
-            "remote_sec_code": self.remote_sec_code,
-            "remote_sub_code": self.remote_sub_code,
-            "callsign": self.callsign,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

@@ -73,7 +73,7 @@ class Primary(Base):
         self.speed_desc = extract_field(line, w_pri.speed_desc)
         return self
 
-    def ordered_fields(self) -> dict:
+    def ordered_fields(self) -> list:
         result = []
         result.extend(super().ordered_leading())
         result.extend(
@@ -102,30 +102,3 @@ class Primary(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "noe": self.noe,
-            "turbo": self.turbo,
-            "rnav": self.rnav,
-            "atc_wc": self.atc_wc,
-            "atc_id": self.atc_id,
-            "time_zone": self.time_zone,
-            "description": self.description,
-            "ltc": self.ltc,
-            "rpt": self.rpt,
-            "true": self.true,
-            "out_mag_crs": self.out_mag_crs,
-            "alt_desc": self.alt_desc,
-            "fl_1": self.fl_1,
-            "alt_1": self.alt_1,
-            "fl_2": self.fl_2,
-            "alt_2": self.alt_2,
-            "speed_limit": self.speed_limit,
-            "cruise_id": self.cruise_id,
-            "speed_desc": self.speed_desc,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}
