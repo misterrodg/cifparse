@@ -53,7 +53,7 @@ class TableBase(ABC):
         field_string = ", ".join(fields)
         return f"CREATE TABLE {self.table_name} ({field_string});"
 
-    def to_insert_statement(self) -> str:
+    def to_insert_template(self) -> str:
         fields = self.get_fields()
         field_string = ", ".join(fields)
         placeholders = ", ".join([f":{item}" for item in fields])
@@ -70,7 +70,7 @@ def process_table(db_cursor: Cursor, record_list: list[TableBase]) -> None:
     create_statement = first.to_create_statement()
     db_cursor.execute(create_statement)
 
-    insert_statement = first.to_insert_statement()
+    insert_statement = first.to_insert_template()
 
     records = []
     for record in record_list:
