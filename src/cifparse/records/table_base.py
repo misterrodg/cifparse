@@ -3,7 +3,18 @@ from cifparse.functions.sql import translate_sql_types
 from abc import ABC, abstractmethod
 
 from sqlite3 import Cursor
-from typing import get_type_hints
+from typing import get_args, get_origin, get_type_hints
+
+
+def _get_base_type_name(hint) -> str:
+    origin = get_origin(hint)
+    if origin is not None:
+        for arg in get_args(hint):
+            if arg is not type(None):
+                return arg.__name__
+    if hasattr(hint, "__name__"):
+        return hint.__name__
+    return "str"
 
 
 class TableBase(ABC):
@@ -30,7 +41,7 @@ class TableBase(ABC):
         for field in fields:
             if field in hints:
                 result.append(
-                    f"{field} {translate_sql_types(str(hints[field]).replace("<class '", "").replace("'>", ""))}"
+                    f"{field} {translate_sql_types(_get_base_type_name(hints[field]))}"
                 )
         return result
 
