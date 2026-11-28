@@ -3,12 +3,12 @@ def partition(
     id_start: int,
     id_stop: int,
 ) -> list[list[str]]:
-    last_id = ""
+    last_id = None
     partition = []
     result = []
     for line in line_array:
         current_id = line[id_start:id_stop]
-        if current_id != last_id and last_id != "":
+        if current_id != last_id and last_id is not None:
             result.append(partition)
             partition = []
         partition.append(line)
