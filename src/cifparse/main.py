@@ -1,3 +1,4 @@
+from .records._section_registry import _SECTIONS
 from .records.validity import Validity
 
 from .sections import Sections
@@ -87,7 +88,7 @@ class CIFP:
     _alternate_records: AlternateRecords
     _taas: TAAs
     _mlss: MLSs
-    _markers: TerminalMarkers
+    _terminal_markers: TerminalMarkers
     _path_points: PathPoints
     _flight_plannings: FlightPlannings
     _msas: MSAs
@@ -105,46 +106,6 @@ class CIFP:
         self._cycle_id = None
         self._effective_from = None
         self._effective_to = None
-
-        self._sections = None
-
-        self._moras = None
-        self._vhf_navaids = None
-        self._ndb_navaids = None
-        self._enroute_waypoints = None
-        self._airway_markers = None
-        self._holds = None
-        self._airway_points = None
-        self._preferred_routes = None
-        self._airway_restrictions = None
-        self._enroute_comms = None
-        self._heliports = None
-        self._heli_terminal_waypoints = None
-        self._heli_procedures = None
-        self._heli_taas = None
-        self._heli_msas = None
-        self._heli_terminal_comms = None
-        self._airports = None
-        self._gates = None
-        self._terminal_waypoints = None
-        self._procedures = None
-        self._runways = None
-        self._loc_gss = None
-        self._company_routes = None
-        self._alternate_records = None
-        self._taas = None
-        self._mlss = None
-        self._terminal_markers = None
-        self._path_points = None
-        self._flight_plannings = None
-        self._msas = None
-        self._glss = None
-        self._terminal_comms = None
-        self._cruise_tables = None
-        self._reference_tables = None
-        self._controlleds = None
-        self._fir_uirs = None
-        self._restrictives = None
 
         self._set_path(path)
 
@@ -176,6 +137,16 @@ class CIFP:
             effective_to_obj = effective_from_obj + timedelta(days=CYCLE_LENGTH_DAYS)
             self._effective_to = effective_to_obj.strftime("%Y-%m-%d")
 
+    def parse(self) -> None:
+        if not self._exists:
+            return
+        for entry in _SECTIONS:
+            lines = self._sections.get_lines(entry.attr_name)
+            if lines:
+                setattr(
+                    self, entry.attr_name, entry.aggregate(lines, **entry.extra_kwargs)
+                )
+
     def to_db(self, db_file_path: str) -> None:
         if os.path.exists(db_file_path):
             os.remove(db_file_path)
@@ -184,351 +155,19 @@ class CIFP:
         db_cursor = connection.cursor()
 
         self._set_header()
-        validity = Validity(self._cycle_id, self._effective_from, self._effective_to)
-        validity.to_db(db_cursor)
+        if self._cycle_id and self._effective_from and self._effective_to:
+            validity = Validity(
+                self._cycle_id, self._effective_from, self._effective_to
+            )
+            validity.to_db(db_cursor)
 
-        if self._moras:
-            self._moras.to_db(db_cursor)
-
-        if self._vhf_navaids:
-            self._vhf_navaids.to_db(db_cursor)
-
-        if self._ndb_navaids:
-            self._ndb_navaids.to_db(db_cursor)
-
-        if self._enroute_waypoints:
-            self._enroute_waypoints.to_db(db_cursor)
-
-        if self._airway_markers:
-            self._airway_markers.to_db(db_cursor)
-
-        if self._holds:
-            self._holds.to_db(db_cursor)
-
-        if self._airway_points:
-            self._airway_points.to_db(db_cursor)
-
-        if self._preferred_routes:
-            self._preferred_routes.to_db(db_cursor)
-
-        if self._airway_restrictions:
-            self._airway_restrictions.to_db(db_cursor)
-
-        if self._enroute_comms:
-            self._enroute_comms.to_db(db_cursor)
-
-        if self._heliports:
-            self._heliports.to_db(db_cursor)
-
-        if self._heli_terminal_waypoints:
-            self._heli_terminal_waypoints.to_db(db_cursor)
-
-        if self._heli_procedures:
-            self._heli_procedures.to_db(db_cursor)
-
-        if self._heli_taas:
-            self._heli_taas.to_db(db_cursor)
-
-        if self._heli_msas:
-            self._heli_msas.to_db(db_cursor)
-
-        if self._heli_terminal_comms:
-            self._heli_terminal_comms.to_db(db_cursor)
-
-        if self._airports:
-            self._airports.to_db(db_cursor)
-
-        if self._gates:
-            self._gates.to_db(db_cursor)
-
-        if self._terminal_waypoints:
-            self._terminal_waypoints.to_db(db_cursor)
-
-        if self._procedures:
-            self._procedures.to_db(db_cursor)
-
-        if self._runways:
-            self._runways.to_db(db_cursor)
-
-        if self._loc_gss:
-            self._loc_gss.to_db(db_cursor)
-
-        if self._company_routes:
-            self._company_routes.to_db(db_cursor)
-
-        if self._alternate_records:
-            self._alternate_records.to_db(db_cursor)
-
-        if self._taas:
-            self._taas.to_db(db_cursor)
-
-        if self._mlss:
-            self._mlss.to_db(db_cursor)
-
-        if self._terminal_markers:
-            self._terminal_markers.to_db(db_cursor)
-
-        if self._path_points:
-            self._path_points.to_db(db_cursor)
-
-        if self._flight_plannings:
-            self._flight_plannings.to_db(db_cursor)
-
-        if self._msas:
-            self._msas.to_db(db_cursor)
-
-        if self._glss:
-            self._glss.to_db(db_cursor)
-
-        if self._terminal_comms:
-            self._terminal_comms.to_db(db_cursor)
-
-        if self._cruise_tables:
-            self._cruise_tables.to_db(db_cursor)
-
-        if self._reference_tables:
-            self._reference_tables.to_db(db_cursor)
-
-        if self._controlleds:
-            self._controlleds.to_db(db_cursor)
-
-        if self._fir_uirs:
-            self._fir_uirs.to_db(db_cursor)
-
-        if self._restrictives:
-            self._restrictives.to_db(db_cursor)
+        for entry in _SECTIONS:
+            obj = getattr(self, entry.attr_name, None)
+            if obj:
+                obj.to_db(db_cursor)
 
         connection.commit()
         connection.close()
-
-    def parse_moras(self) -> None:
-        if self._exists:
-            self._moras = MORAs(self._sections.section_a.get_moras())
-
-    def parse_vhf_navaids(self) -> None:
-        if self._exists:
-            self._vhf_navaids = VHFNavaids(self._sections.section_d.get_vhf())
-
-    def parse_ndb_navaids(self) -> None:
-        if self._exists:
-            self._ndb_navaids = NDBNavaids(self._sections.section_d.get_ndb())
-
-    def parse_enroute_waypoints(self) -> None:
-        if self._exists:
-            self._enroute_waypoints = Waypoints(
-                self._sections.section_e.get_enroute_waypoints()
-            )
-
-    def parse_airway_markers(self) -> None:
-        if self._exists:
-            self._airway_markers = AirwayMarkers(
-                self._sections.section_e.get_airway_markers()
-            )
-
-    def parse_holds(self) -> None:
-        if self._exists:
-            self._holds = Holds(self._sections.section_e.get_holding_patterns())
-
-    def parse_airway_points(self) -> None:
-        if self._exists:
-            self._airway_points = AirwayPoints(
-                self._sections.section_e.get_airway_points()
-            )
-
-    def parse_preferred_routes(self) -> None:
-        if self._exists:
-            self._preferred_routes = PreferredRoutes(
-                self._sections.section_e.get_preferred_routes()
-            )
-
-    def parse_airway_restrictions(self) -> None:
-        if self._exists:
-            self._airway_restrictions = AirwayRestrictions(
-                self._sections.section_e.get_airway_restrictions()
-            )
-
-    def parse_enroute_comms(self) -> None:
-        if self._exists:
-            self._enroute_comms = EnrouteComms(
-                self._sections.section_e.get_communication()
-            )
-
-    def parse_heliports(self) -> None:
-        if self._exists:
-            self._heliports = Heliports(self._sections.section_h.get_heliports())
-
-    def parse_heli_terminal_waypoints(self) -> None:
-        if self._exists:
-            self._heli_terminal_waypoints = HeliWaypoints(
-                self._sections.section_h.get_terminal_waypoints()
-            )
-
-    def parse_heli_procedures(self) -> None:
-        if self._exists:
-            heli_procedures_lines = []
-            heli_procedures_lines.extend(self._sections.section_h.get_sids())
-            heli_procedures_lines.extend(self._sections.section_h.get_stars())
-            heli_procedures_lines.extend(self._sections.section_h.get_iaps())
-            self._heli_procedures = HeliProcedures(heli_procedures_lines)
-
-    def parse_heli_taas(self) -> None:
-        if self._exists:
-            self._heli_taas = HeliTAAs(self._sections.section_h.get_taas())
-
-    def parse_heli_msas(self) -> None:
-        if self._exists:
-            self._heli_msas = HeliMSAs(self._sections.section_h.get_msas())
-
-    def parse_heli_terminal_comms(self) -> None:
-        if self._exists:
-            self._heli_terminal_comms = HeliTerminalComms(
-                self._sections.section_h.get_communications()
-            )
-
-    def parse_airports(self) -> None:
-        if self._exists:
-            self._airports = Airports(self._sections.section_p.get_airports())
-
-    def parse_gates(self) -> None:
-        if self._exists:
-            self._gates = Gates(self._sections.section_p.get_airport_gates())
-
-    def parse_terminal_waypoints(self) -> None:
-        if self._exists:
-            self._terminal_waypoints = Waypoints(
-                self._sections.section_p.get_terminal_waypoints(), True
-            )
-
-    def parse_procedures(self) -> None:
-        if self._exists:
-            procedures_lines = []
-            procedures_lines.extend(self._sections.section_p.get_sids())
-            procedures_lines.extend(self._sections.section_p.get_stars())
-            procedures_lines.extend(self._sections.section_p.get_iaps())
-            self._procedures = ProcedurePoints(procedures_lines)
-
-    def parse_runways(self) -> None:
-        if self._exists:
-            self._runways = Runways(self._sections.section_p.get_runways())
-
-    def parse_loc_gss(self) -> None:
-        if self._exists:
-            self._loc_gss = LOC_GSs(self._sections.section_p.get_loc_gss())
-
-    def parse_company_routes(self) -> None:
-        if self._exists:
-            self._company_routes = CompanyRoutes(
-                self._sections.section_r.get_company_routes()
-            )
-
-    def parse_alternate_records(self) -> None:
-        if self._exists:
-            self._alternate_records = AlternateRecords(
-                self._sections.section_r.get_alternate_records()
-            )
-
-    def parse_taas(self) -> None:
-        if self._exists:
-            self._taas = TAAs(self._sections.section_p.get_taas())
-
-    def parse_mlss(self) -> None:
-        if self._exists:
-            self._mlss = MLSs(self._sections.section_p.get_mlss())
-
-    def parse_terminal_markers(self) -> None:
-        if self._exists:
-            self._terminal_markers = TerminalMarkers(
-                self._sections.section_p.get_markers()
-            )
-
-    def parse_path_points(self) -> None:
-        if self._exists:
-            self._path_points = PathPoints(self._sections.section_p.get_path_points())
-
-    def parse_flight_plannings(self) -> None:
-        if self._exists:
-            self._flight_plannings = FlightPlannings(
-                self._sections.section_p.get_flight_plannings()
-            )
-
-    def parse_msas(self) -> None:
-        if self._exists:
-            self._msas = MSAs(self._sections.section_p.get_msas())
-
-    def parse_glss(self) -> None:
-        if self._exists:
-            self._glss = GLSs(self._sections.section_p.get_glss())
-
-    def parse_terminal_comms(self) -> None:
-        if self._exists:
-            self._terminal_comms = TerminalComms(
-                self._sections.section_p.get_communications()
-            )
-
-    def parse_cruise_tables(self) -> None:
-        if self._exists:
-            self._cruise_tables = CruiseTables(
-                self._sections.section_t.get_cruise_tables()
-            )
-
-    def parse_reference_tables(self) -> None:
-        if self._exists:
-            self._reference_tables = ReferenceTables(
-                self._sections.section_t.get_reference_tables()
-            )
-
-    def parse_controlled(self) -> None:
-        if self._exists:
-            self._controlleds = Controlleds(self._sections.section_u.get_controlled())
-
-    def parse_fir_uir(self) -> None:
-        if self._exists:
-            self._fir_uirs = FIRUIRs(self._sections.section_u.get_fir_uir())
-
-    def parse_restrictive(self) -> None:
-        if self._exists:
-            self._restrictives = Restrictives(
-                self._sections.section_u.get_restrictive()
-            )
-
-    def parse(self) -> None:
-        self.parse_moras()
-        self.parse_vhf_navaids()
-        self.parse_ndb_navaids()
-        self.parse_enroute_waypoints()
-        self.parse_airway_markers()
-        self.parse_holds()
-        self.parse_airway_points()
-        self.parse_preferred_routes()
-        self.parse_airway_restrictions()
-        self.parse_enroute_comms()
-        self.parse_heliports()
-        self.parse_heli_terminal_waypoints()
-        self.parse_heli_procedures()
-        self.parse_heli_taas()
-        self.parse_heli_msas()
-        self.parse_heli_terminal_comms()
-        self.parse_airports()
-        self.parse_gates()
-        self.parse_terminal_waypoints()
-        self.parse_procedures()
-        self.parse_runways()
-        self.parse_loc_gss()
-        self.parse_company_routes()
-        self.parse_alternate_records()
-        self.parse_taas()
-        self.parse_mlss()
-        self.parse_terminal_markers()
-        self.parse_path_points()
-        self.parse_flight_plannings()
-        self.parse_msas()
-        self.parse_glss()
-        self.parse_terminal_comms()
-        self.parse_cruise_tables()
-        self.parse_reference_tables()
-        self.parse_controlled()
-        self.parse_fir_uir()
-        self.parse_restrictive()
 
     def get_moras(self) -> list[MORA]:
         return self._moras.records
