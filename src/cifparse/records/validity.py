@@ -1,4 +1,4 @@
-from .table_base import process_table
+from cifparse.export.sqlite_builder import SQLiteSchemaBuilder as sql_builder
 
 from .validity_record.primary import Primary
 
@@ -16,4 +16,4 @@ class Validity:
         return {"primary": self.primary.to_dict()}
 
     def to_db(self, db_cursor: Cursor) -> None:
-        process_table(db_cursor, [self.primary])
+        sql_builder.process_table(db_cursor, [self.primary])

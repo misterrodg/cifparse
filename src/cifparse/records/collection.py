@@ -3,9 +3,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Callable
 
 from cifparse.functions.records import partition
+from cifparse.export.sqlite_builder import SQLiteSchemaBuilder as sql_builder
 
 from ._section_registry import SubType
-from .table_base import process_table
 
 if TYPE_CHECKING:
     from sqlite3 import Cursor
@@ -64,6 +64,6 @@ class RecordCollection:
 
         for st, bucket in buckets.items():
             if bucket:
-                process_table(db_cursor, bucket)
+                sql_builder.process_table(db_cursor, bucket)
                 if st is SubType.PRIMARY and self._after_db_hook is not None:
                     self._after_db_hook(db_cursor)
