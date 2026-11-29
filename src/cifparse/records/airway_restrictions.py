@@ -12,14 +12,24 @@ from .airway_restriction.note_primary import NotePrimary
 from .airway_restriction.note_continuation import NoteContinuation
 from .airway_restriction.widths import w_aex, w_cru, w_clo, w_not
 
+
 class AirwayRestriction(RestrictionBase):
-    alt_exc_primary: AltExcPrimary
+    _sub_type_attrs: tuple = (
+        "alt_exc_primary",
+        "alt_exc_continuation",
+        "cruise_primary",
+        "cruise_continuation",
+        "closure_primary",
+        "note_primary",
+        "note_continuation",
+    )
+    alt_exc_primary: AltExcPrimary | None
     alt_exc_continuation: list[AltExcContinuation]
-    cruise_primary: CruisePrimary
+    cruise_primary: CruisePrimary | None
     cruise_continuation: list[CruiseContinuation]
-    closure_primary: ClosurePrimary
+    closure_primary: ClosurePrimary | None
     # No Closure Continuations
-    note_primary: NotePrimary
+    note_primary: NotePrimary | None
     note_continuation: list[NoteContinuation]
 
     def __init__(self, airway_restriction_partition: list[str]):
@@ -81,18 +91,3 @@ class AirwayRestriction(RestrictionBase):
         not_pri = ": note_primary: {{...}}" if self.note_primary else ""
         not_con = ", note_continuation: [...]" if self.note_continuation else ""
         return f"\n{self.__class__.__name__}{alt_pri}{alt_con}{cru_pri}{cru_con}{clo_pri}{not_pri}{not_con}"
-
-    def to_dict(self) -> dict:
-        return {
-            "alt_exc_primary": self.alt_exc_primary.to_dict(),
-            "alt_exc_continuation": [
-                item.to_dict() for item in self.alt_exc_continuation
-            ],
-            "cruise_primary": self.cruise_primary.to_dict(),
-            "cruise_continuation": [
-                item.to_dict() for item in self.cruise_continuation
-            ],
-            "closure_primary": self.closure_primary.to_dict(),
-            "note_primary": self.note_primary.to_dict(),
-            "note_continuation": [item.to_dict() for item in self.note_continuation],
-        }

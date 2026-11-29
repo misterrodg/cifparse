@@ -8,6 +8,10 @@ from .controlled.time import Time
 from .controlled.widths import w_pri, w_tim
 
 class Controlled(RecordBase):
+    _sub_type_attrs: tuple = (
+        "primary",
+        "time",
+    )
     primary: Primary | None
     time: list[Time]
 
@@ -33,8 +37,3 @@ class Controlled(RecordBase):
         tim = ", time: [...]" if self.time else ""
         return f"\n{self.__class__.__name__}{pri}{tim}"
 
-    def to_dict(self) -> dict:
-        return {
-            "primary": self.primary.to_dict(),
-            "time": [item.to_dict() for item in self.time],
-        }

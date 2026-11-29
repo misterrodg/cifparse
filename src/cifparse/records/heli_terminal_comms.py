@@ -9,6 +9,11 @@ from .heli_terminal_comm.time import Time
 from .heli_terminal_comm.widths import w_pri, w_con, w_tim
 
 class HeliTerminalComm(RecordBase):
+    _sub_type_attrs: tuple = (
+        "primary",
+        "continuation",
+        "time",
+    )
     primary: Primary | None
     continuation: list[Continuation]
     time: list[Time]
@@ -42,9 +47,3 @@ class HeliTerminalComm(RecordBase):
         tim = ", time: [...]" if self.time else ""
         return f"\n{self.__class__.__name__}{pri}{con}{tim}"
 
-    def to_dict(self) -> dict:
-        return {
-            "primary": self.primary.to_dict(),
-            "continuation": [item.to_dict() for item in self.continuation],
-            "time": [item.to_dict() for item in self.time],
-        }

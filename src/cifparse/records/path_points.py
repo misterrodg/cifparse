@@ -8,6 +8,10 @@ from .path_point.continuation import Continuation
 from .path_point.widths import w_pri, w_con
 
 class PathPoint(RecordBase):
+    _sub_type_attrs: tuple = (
+        "primary",
+        "continuation",
+    )
     primary: Primary | None
     continuation: list[Continuation]
 
@@ -33,8 +37,3 @@ class PathPoint(RecordBase):
         con = ", continuation: [...]" if self.continuation else ""
         return f"\n{self.__class__.__name__}{pri}{con}"
 
-    def to_dict(self) -> dict:
-        return {
-            "primary": self.primary.to_dict(),
-            "continuation": [item.to_dict() for item in self.continuation],
-        }

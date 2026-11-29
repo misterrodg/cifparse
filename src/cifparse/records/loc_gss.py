@@ -9,6 +9,11 @@ from .loc_gs.simulation import Simulation
 from .loc_gs.widths import w_pri, w_con, w_sim
 
 class LOC_GS(RecordBase):
+    _sub_type_attrs: tuple = (
+        "primary",
+        "continuation",
+        "simulation",
+    )
     primary: Primary | None
     continuation: list[Continuation]
     simulation: list[Simulation]
@@ -42,9 +47,3 @@ class LOC_GS(RecordBase):
         sim = ", simulation: [...]" if self.simulation else ""
         return f"\n{self.__class__.__name__}{pri}{con}{sim}"
 
-    def to_dict(self) -> dict:
-        return {
-            "primary": self.primary.to_dict(),
-            "continuation": [item.to_dict() for item in self.continuation],
-            "simulation": [item.to_dict() for item in self.simulation],
-        }

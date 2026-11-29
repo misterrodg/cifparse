@@ -12,6 +12,14 @@ from .vhf_navaid.limitation import Limitation
 from .vhf_navaid.widths import w_pri, w_con, w_sim, w_pla, w_lim
 
 class VHFNavaid(RecordBase):
+    _sub_type_attrs: tuple = (
+        "primary",
+        "continuation",
+        "simulation",
+        "planning",
+        "planning_continuation",
+        "limitation",
+    )
     primary: Primary | None
     continuation: list[Continuation]
     simulation: list[Simulation]
@@ -77,14 +85,3 @@ class VHFNavaid(RecordBase):
         lim = ", limitation: [...]" if self.limitation else ""
         return f"\n{self.__class__.__name__}{pri}{con}{sim}{pla}{plc}{lim}"
 
-    def to_dict(self) -> dict:
-        return {
-            "primary": self.primary.to_dict(),
-            "continuation": [item.to_dict() for item in self.continuation],
-            "simulation": [item.to_dict() for item in self.simulation],
-            "planning": [item.to_dict() for item in self.planning],
-            "planning_continuation": [
-                item.to_dict() for item in self.planning_continuation
-            ],
-            "limitation": [item.to_dict() for item in self.limitation],
-        }

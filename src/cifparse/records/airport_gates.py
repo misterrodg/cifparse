@@ -8,6 +8,10 @@ from .airport_gate.continuation import Continuation
 from .airport_gate.widths import w_pri, w_con
 
 class Gate(RecordBase):
+    _sub_type_attrs: tuple = (
+        "primary",
+        "continuation",
+    )
     primary: Primary | None
     continuation: list[Continuation]
 
@@ -33,8 +37,3 @@ class Gate(RecordBase):
         con = ", continuation: [...]" if self.continuation else ""
         return f"\n{self.__class__.__name__}{pri}{con}"
 
-    def to_dict(self) -> dict:
-        return {
-            "primary": self.primary.to_dict(),
-            "continuation": [item.to_dict() for item in self.continuation],
-        }

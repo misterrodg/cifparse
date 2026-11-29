@@ -9,6 +9,11 @@ from .enroute_comm.time import Time
 from .enroute_comm.widths import w_pri, w_com, w_tim
 
 class EnrouteComm(RecordBase):
+    _sub_type_attrs: tuple = (
+        "primary",
+        "combined",
+        "time",
+    )
     primary: Primary | None
     combined: list[Combined]
     time: list[Time]
@@ -42,9 +47,3 @@ class EnrouteComm(RecordBase):
         tim = ", time: [...]" if self.time else ""
         return f"\n{self.__class__.__name__}{pri}{com}{tim}"
 
-    def to_dict(self) -> dict:
-        return {
-            "primary": self.primary.to_dict(),
-            "combined": [item.to_dict() for item in self.combined],
-            "time": [item.to_dict() for item in self.time],
-        }

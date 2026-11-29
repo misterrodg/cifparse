@@ -11,6 +11,13 @@ from .procedure.planning_continuation import PlanningContinuation
 from .procedure.widths import w_pri, w_con, w_sim, w_pla
 
 class ProcedurePoint(RecordBase):
+    _sub_type_attrs: tuple = (
+        "primary",
+        "continuation",
+        "simulation",
+        "planning",
+        "planning_continuation",
+    )
     primary: Primary | None
     continuation: list[Continuation]
     simulation: list[Simulation]
@@ -67,13 +74,3 @@ class ProcedurePoint(RecordBase):
         plc = ", planning_continuation: [...]" if self.planning_continuation else ""
         return f"\n{self.__class__.__name__}{pri}{con}{sim}{pla}{plc}"
 
-    def to_dict(self) -> dict:
-        return {
-            "primary": self.primary.to_dict(),
-            "continuation": [item.to_dict() for item in self.continuation],
-            "simulation": [item.to_dict() for item in self.simulation],
-            "planning": [item.to_dict() for item in self.planning],
-            "planning_continuation": [
-                item.to_dict() for item in self.planning_continuation
-            ],
-        }

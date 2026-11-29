@@ -10,6 +10,12 @@ from .heliport.planning_continuation import PlanningContinuation
 from .heliport.widths import w_pri, w_con, w_pla
 
 class Heliport(RecordBase):
+    _sub_type_attrs: tuple = (
+        "primary",
+        "continuation",
+        "planning",
+        "planning_continuation",
+    )
     primary: Primary | None
     continuation: list[Continuation]
     planning: list[Planning]
@@ -57,12 +63,3 @@ class Heliport(RecordBase):
         plc = ", planning_continuation: [...]" if self.planning_continuation else ""
         return f"\n{self.__class__.__name__}{pri}{con}{pla}{plc}"
 
-    def to_dict(self) -> dict:
-        return {
-            "primary": self.primary.to_dict(),
-            "continuation": [item.to_dict() for item in self.continuation],
-            "planning": [item.to_dict() for item in self.planning],
-            "planning_continuation": [
-                item.to_dict() for item in self.planning_continuation
-            ],
-        }
