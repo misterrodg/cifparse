@@ -1,20 +1,11 @@
 from cifparse.functions.field import extract_field
-from cifparse.functions.records import partition
 
 from .appl_type import ApplicationType as a_type
 from .record_base import RecordBase
-from .table_base import process_table
 
 from .airway_marker.primary import Primary
 from .airway_marker.continuation import Continuation
 from .airway_marker.widths import w_pri, w_con
-
-from sqlite3 import Cursor
-
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 class AirwayMarker(RecordBase):
     primary: Primary | None
@@ -47,32 +38,3 @@ class AirwayMarker(RecordBase):
             "primary": self.primary.to_dict(),
             "continuation": [item.to_dict() for item in self.continuation],
         }
-
-
-class AirwayMarkers:
-    records: list[AirwayMarker]
-
-    def __init__(self, marker_lines: list[str]):
-        self.records = []
-
-        logger.info("Parsing Airway Markers")
-        marker_partitioned = partition(marker_lines, 0, 21)
-        for marker_partition in marker_partitioned:
-            marker = AirwayMarker(marker_partition)
-            self.records.append(marker)
-
-    def to_db(self, db_cursor: Cursor) -> None:
-        primary = []
-        continuation = []
-
-        logger.info("Processing Airway Markers")
-        for marker in self.records:
-            if marker.has_primary():
-                primary.append(marker.primary)
-            if marker.has_continuation():
-                continuation.extend(marker.continuation)
-
-        if primary:
-            process_table(db_cursor, primary)
-        if continuation:
-            process_table(db_cursor, continuation)

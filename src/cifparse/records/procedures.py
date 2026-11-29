@@ -1,9 +1,7 @@
 from cifparse.functions.field import extract_field
-from cifparse.functions.records import partition
 
 from .appl_type import ApplicationType as a_type
 from .record_base import RecordBase
-from .table_base import process_table
 
 from .procedure.primary import Primary
 from .procedure.continuation import Continuation
@@ -11,13 +9,6 @@ from .procedure.simulation import Simulation
 from .procedure.planning import Planning
 from .procedure.planning_continuation import PlanningContinuation
 from .procedure.widths import w_pri, w_con, w_sim, w_pla
-
-from sqlite3 import Cursor
-
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 class ProcedurePoint(RecordBase):
     primary: Primary | None
@@ -86,71 +77,3 @@ class ProcedurePoint(RecordBase):
                 item.to_dict() for item in self.planning_continuation
             ],
         }
-
-
-class ProcedurePoints:
-    records: list[ProcedurePoint]
-
-    def __init__(self, planning_lines: list[str]):
-        self.records = []
-
-        logger.info("Parsing Procedure Points")
-        procedure_partitioned = partition(planning_lines, 0, 38)
-        for procedure_partition in procedure_partitioned:
-            procedure = ProcedurePoint(procedure_partition)
-            self.records.append(procedure)
-
-    def to_dict(self) -> list[dict]:
-        result = []
-        for record in self.records:
-            result.append(record.to_dict())
-        return result
-
-    def to_db(self, db_cursor: Cursor) -> None:
-        primary = []
-        continuation = []
-        simulation = []
-        planning = []
-        planning_continuation = []
-
-        logger.info("Processing Procedure Points")
-        for procedure in self.records:
-            if procedure.has_primary():
-                primary.append(procedure.primary)
-            if procedure.has_continuation():
-                continuation.extend(procedure.continuation)
-            if procedure.has_simulation():
-                simulation.extend(procedure.simulation)
-            if procedure.has_planning():
-                planning.extend(procedure.planning)
-            if procedure.has_planning_continuation():
-                planning_continuation.extend(procedure.planning_continuation)
-
-        if primary:
-            process_table(db_cursor, primary)
-            self._create_procedures_table(db_cursor)
-            self._create_procedure_segments_table(db_cursor)
-        if continuation:
-            process_table(db_cursor, continuation)
-        if simulation:
-            process_table(db_cursor, simulation)
-        if planning:
-            process_table(db_cursor, planning)
-        if planning_continuation:
-            process_table(db_cursor, planning_continuation)
-
-    def _create_procedures_table(self, db_cursor: Cursor) -> None:
-        table_name = "procedures"
-        drop_statement = f"DROP TABLE IF EXISTS {table_name};"
-        db_cursor.execute(drop_statement)
-
-        create_statement = f"CREATE TABLE {table_name} AS SELECT DISTINCT st, area, sec_code, fac_id, fac_region, fac_sub_code, procedure_id FROM procedure_points;"
-        db_cursor.execute(create_statement)
-
-    def _create_procedure_segments_table(self, db_cursor: Cursor) -> None:
-        table_name = "procedure_segments"
-        drop_statement = f"DROP TABLE IF EXISTS {table_name};"
-        db_cursor.execute(drop_statement)
-
-        create_statement = f"CREATE TABLE {table_name} AS SELECT DISTINCT st, area, sec_code, fac_id, fac_region, fac_sub_code, procedure_id, procedure_type, transition_id FROM procedure_points;"
-        db_cursor.execute(create_statement)

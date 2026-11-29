@@ -1,22 +1,13 @@
 from cifparse.functions.field import extract_field
-from cifparse.functions.records import partition
 
 from .appl_type import ApplicationType as a_type
 from .record_base import RecordBase
-from .table_base import process_table
 
 from .heliport.primary import Primary
 from .heliport.continuation import Continuation
 from .heliport.planning import Planning
 from .heliport.planning_continuation import PlanningContinuation
 from .heliport.widths import w_pri, w_con, w_pla
-
-from sqlite3 import Cursor
-
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 class Heliport(RecordBase):
     primary: Primary | None
@@ -75,48 +66,3 @@ class Heliport(RecordBase):
                 item.to_dict() for item in self.planning_continuation
             ],
         }
-
-
-class Heliports:
-    records: list[Heliport]
-
-    def __init__(self, heliport_lines: list[str]):
-        self.records = []
-
-        logger.info("Parsing Heliports")
-        heliport_partitioned = partition(heliport_lines, 0, 21)
-        for heliport_partition in heliport_partitioned:
-            heliport = Heliport(heliport_partition)
-            self.records.append(heliport)
-
-    def to_dict(self) -> list[dict]:
-        result = []
-        for record in self.records:
-            result.append(record.to_dict())
-        return result
-
-    def to_db(self, db_cursor: Cursor) -> None:
-        primary = []
-        continuation = []
-        planning = []
-        planning_continuation = []
-
-        logger.info("Processing Heliports")
-        for heliport in self.records:
-            if heliport.has_primary():
-                primary.append(heliport.primary)
-            if heliport.has_continuation():
-                continuation.extend(heliport.continuation)
-            if heliport.has_planning():
-                planning.extend(heliport.planning)
-            if heliport.has_planning_continuation():
-                planning_continuation.extend(heliport.planning_continuation)
-
-        if primary:
-            process_table(db_cursor, primary)
-        if continuation:
-            process_table(db_cursor, continuation)
-        if planning:
-            process_table(db_cursor, planning)
-        if planning_continuation:
-            process_table(db_cursor, planning_continuation)

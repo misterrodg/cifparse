@@ -1,9 +1,7 @@
 from cifparse.functions.field import extract_field
-from cifparse.functions.records import partition
 
 from .restriction_type import RestrictionType as r_table
 from .restriction_base import RestrictionBase
-from .table_base import process_table
 
 from .airway_restriction.alt_exc_primary import AltExcPrimary
 from .airway_restriction.alt_exc_continuation import AltExcContinuation
@@ -13,13 +11,6 @@ from .airway_restriction.closure_primary import ClosurePrimary
 from .airway_restriction.note_primary import NotePrimary
 from .airway_restriction.note_continuation import NoteContinuation
 from .airway_restriction.widths import w_aex, w_cru, w_clo, w_not
-
-from sqlite3 import Cursor
-
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 class AirwayRestriction(RestrictionBase):
     alt_exc_primary: AltExcPrimary
@@ -105,63 +96,3 @@ class AirwayRestriction(RestrictionBase):
             "note_primary": self.note_primary.to_dict(),
             "note_continuation": [item.to_dict() for item in self.note_continuation],
         }
-
-
-class AirwayRestrictions:
-    records: list[AirwayRestriction]
-
-    def __init__(self, airway_restriction_lines: list[str]):
-        self.records = []
-
-        logger.info("Parsing Airway Restrictions")
-        airway_restriction_partitioned = partition(airway_restriction_lines, 0, 17)
-        for airway_restriction_partition in airway_restriction_partitioned:
-            airway_restriction = AirwayRestriction(airway_restriction_partition)
-            self.records.append(airway_restriction)
-
-    def to_dict(self) -> list[dict]:
-        result = []
-        for record in self.records:
-            result.append(record.to_dict())
-        return result
-
-    def to_db(self, db_cursor: Cursor) -> None:
-        alt_exc_primary = []
-        alt_exc_continuation = []
-        cruise_primary = []
-        cruise_continuation = []
-        closure_primary = []
-        note_primary = []
-        note_continuation = []
-
-        logger.info("Processing Airway Restrictions")
-        for airway_restriction in self.records:
-            if airway_restriction.has_alt_exc_primary():
-                alt_exc_primary.append(airway_restriction.alt_exc_primary)
-            if airway_restriction.has_alt_exc_continuation():
-                alt_exc_continuation.extend(airway_restriction.alt_exc_continuation)
-            if airway_restriction.has_cruise_primary():
-                cruise_primary.append(airway_restriction.cruise_primary)
-            if airway_restriction.has_cruise_continuation():
-                cruise_continuation.extend(airway_restriction.cruise_continuation)
-            if airway_restriction.has_closure_primary():
-                closure_primary.append(airway_restriction.closure_primary)
-            if airway_restriction.has_note_primary():
-                note_primary.append(airway_restriction.note_primary)
-            if airway_restriction.has_note_continuation():
-                note_continuation.extend(airway_restriction.note_continuation)
-
-        if alt_exc_primary:
-            process_table(db_cursor, alt_exc_primary)
-        if alt_exc_continuation:
-            process_table(db_cursor, alt_exc_continuation)
-        if cruise_primary:
-            process_table(db_cursor, cruise_primary)
-        if cruise_continuation:
-            process_table(db_cursor, cruise_continuation)
-        if closure_primary:
-            process_table(db_cursor, closure_primary)
-        if note_primary:
-            process_table(db_cursor, note_primary)
-        if note_continuation:
-            process_table(db_cursor, note_continuation)

@@ -1,9 +1,7 @@
 from cifparse.functions.field import extract_field
-from cifparse.functions.records import partition
 
 from .appl_type import ApplicationType as a_type
 from .record_base import RecordBase
-from .table_base import process_table
 
 from .ndb_navaid.primary import Primary
 from .ndb_navaid.continuation import Continuation
@@ -11,13 +9,6 @@ from .ndb_navaid.simulation import Simulation
 from .ndb_navaid.planning import Planning
 from .ndb_navaid.planning_continuation import PlanningContinuation
 from .ndb_navaid.widths import w_pri, w_con, w_sim, w_pla
-
-from sqlite3 import Cursor
-
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 class NDBNavaid(RecordBase):
     primary: Primary | None
@@ -86,53 +77,3 @@ class NDBNavaid(RecordBase):
                 item.to_dict() for item in self.planning_continuation
             ],
         }
-
-
-class NDBNavaids:
-    records: list[NDBNavaid]
-
-    def __init__(self, ndb_navaid_lines: list[str]):
-        self.records = []
-
-        logger.info("Parsing NDB Navaids")
-        ndb_navaid_partitioned = partition(ndb_navaid_lines, 0, 21)
-        for ndb_navaid_partition in ndb_navaid_partitioned:
-            ndb_navaid = NDBNavaid(ndb_navaid_partition)
-            self.records.append(ndb_navaid)
-
-    def to_dict(self) -> list[dict]:
-        result = []
-        for record in self.records:
-            result.append(record.to_dict())
-        return result
-
-    def to_db(self, db_cursor: Cursor) -> None:
-        primary = []
-        continuation = []
-        simulation = []
-        planning = []
-        planning_continuation = []
-
-        logger.info("Processing NDB Navaids")
-        for navaid in self.records:
-            if navaid.has_primary():
-                primary.append(navaid.primary)
-            if navaid.has_continuation():
-                continuation.extend(navaid.continuation)
-            if navaid.has_simulation():
-                simulation.extend(navaid.simulation)
-            if navaid.has_planning():
-                planning.extend(navaid.planning)
-            if navaid.has_planning_continuation():
-                planning_continuation.extend(navaid.planning_continuation)
-
-        if primary:
-            process_table(db_cursor, primary)
-        if continuation:
-            process_table(db_cursor, continuation)
-        if simulation:
-            process_table(db_cursor, simulation)
-        if planning:
-            process_table(db_cursor, planning)
-        if planning_continuation:
-            process_table(db_cursor, planning_continuation)

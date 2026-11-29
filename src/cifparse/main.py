@@ -1,8 +1,8 @@
-from .records._section_registry import _SECTIONS, SectionEntry
 from .exporter import DatabaseExporter
 from .header import HeaderInfo
+from .records._section_registry import _SECTIONS, SectionEntry
+from .records.collection import RecordCollection
 from .sections import Sections
-
 
 import logging
 import os
@@ -28,10 +28,21 @@ class CIFP:
             return
         for entry in _SECTIONS:
             lines = self._sections.get_lines(entry.attr_name)
-            if lines:
-                setattr(
-                    self, entry.attr_name, entry.aggregate(lines, **entry.extra_kwargs)
-                )
+            if not lines:
+                continue
+            setattr(
+                self,
+                entry.attr_name,
+                RecordCollection(
+                    lines,
+                    record_cls=entry.record_type,
+                    partition_key=entry.partition_key,
+                    sub_type_codes=entry.sub_type_codes,
+                    label=entry.full_name,
+                    after_db_hook=entry.after_db_hook,
+                    **entry.extra_kwargs,
+                ),
+            )
 
     def to_db(self, db_file_path: str) -> None:
         header = HeaderInfo.from_line(self._sections.get_header())

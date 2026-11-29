@@ -1,22 +1,13 @@
 from cifparse.functions.field import extract_field
-from cifparse.functions.records import partition
 
 from .appl_type import ApplicationType as a_type
 from .record_base import RecordBase
-from .table_base import process_table
 
 from .airway_point.primary import Primary
 from .airway_point.continuation import Continuation
 from .airway_point.planning import Planning
 from .airway_point.planning_continuation import PlanningContinuation
 from .airway_point.widths import w_pri, w_con, w_pla
-
-from sqlite3 import Cursor
-
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 class AirwayPoint(RecordBase):
     primary: Primary | None
@@ -75,57 +66,3 @@ class AirwayPoint(RecordBase):
                 item.to_dict() for item in self.planning_continuation
             ],
         }
-
-
-class AirwayPoints:
-    records: list[AirwayPoint]
-
-    def __init__(self, airway_lines: list[str]):
-        self.records = []
-
-        logger.info("Parsing Airway Points")
-        airway_partitioned = partition(airway_lines, 0, 38)
-        for airway_partition in airway_partitioned:
-            airway = AirwayPoint(airway_partition)
-            self.records.append(airway)
-
-    def to_dict(self) -> list[dict]:
-        result = []
-        for record in self.records:
-            result.append(record.to_dict())
-        return result
-
-    def to_db(self, db_cursor: Cursor) -> None:
-        primary = []
-        continuation = []
-        planning = []
-        planning_continuation = []
-
-        logger.info("Processing Airway Points")
-        for airway in self.records:
-            if airway.has_primary():
-                primary.append(airway.primary)
-            if airway.has_continuation():
-                continuation.extend(airway.continuation)
-            if airway.has_planning():
-                planning.extend(airway.planning)
-            if airway.has_planning_continuation():
-                planning_continuation.extend(airway.planning_continuation)
-
-        if primary:
-            process_table(db_cursor, primary)
-            self._create_airways_table(db_cursor)
-        if continuation:
-            process_table(db_cursor, continuation)
-        if planning:
-            process_table(db_cursor, planning)
-        if planning_continuation:
-            process_table(db_cursor, planning_continuation)
-
-    def _create_airways_table(self, db_cursor: Cursor) -> None:
-        table_name = "airways"
-        drop_statement = f"DROP TABLE IF EXISTS {table_name};"
-        db_cursor.execute(drop_statement)
-
-        create_statement = f"CREATE TABLE {table_name} AS SELECT DISTINCT st, area, sec_code, sub_code, airway_id, six_char FROM airway_points;"
-        db_cursor.execute(create_statement)

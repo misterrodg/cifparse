@@ -1,22 +1,13 @@
 from cifparse.functions.field import extract_field
-from cifparse.functions.records import partition
 
 from .appl_type import ApplicationType as a_type
 from .record_base import RecordBase
-from .table_base import process_table
 
 from .waypoint.primary import Primary
 from .waypoint.continuation import Continuation
 from .waypoint.planning import Planning
 from .waypoint.planning_continuation import PlanningContinuation
 from .waypoint.widths import w_pri, w_con, w_pla
-
-from sqlite3 import Cursor
-
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 class Waypoint(RecordBase):
     primary: Primary | None
@@ -77,50 +68,3 @@ class Waypoint(RecordBase):
                 item.to_dict() for item in self.planning_continuation
             ],
         }
-
-
-class Waypoints:
-    records: list[Waypoint]
-    is_terminal: bool
-
-    def __init__(self, waypoint_lines: list[str], is_terminal: bool = False):
-        self.records = []
-        self.is_terminal = is_terminal
-
-        logger.info(f"Parsing {"Terminal " if self.is_terminal else ""}Waypoints")
-        waypoint_partitioned = partition(waypoint_lines, 0, 21)
-        for waypoint_partition in waypoint_partitioned:
-            waypoint = Waypoint(waypoint_partition, self.is_terminal)
-            self.records.append(waypoint)
-
-    def to_dict(self) -> list[dict]:
-        result = []
-        for record in self.records:
-            result.append(record.to_dict())
-        return result
-
-    def to_db(self, db_cursor: Cursor) -> None:
-        primary = []
-        continuation = []
-        planning = []
-        planning_continuation = []
-
-        logger.info(f"Processing {"Terminal " if self.is_terminal else ""}Waypoints")
-        for waypoint in self.records:
-            if waypoint.has_primary():
-                primary.append(waypoint.primary)
-            if waypoint.has_continuation():
-                continuation.extend(waypoint.continuation)
-            if waypoint.has_planning():
-                planning.extend(waypoint.planning)
-            if waypoint.has_planning_continuation():
-                planning_continuation.extend(waypoint.planning_continuation)
-
-        if primary:
-            process_table(db_cursor, primary)
-        if continuation:
-            process_table(db_cursor, continuation)
-        if planning:
-            process_table(db_cursor, planning)
-        if planning_continuation:
-            process_table(db_cursor, planning_continuation)

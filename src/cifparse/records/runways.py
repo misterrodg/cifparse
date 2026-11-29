@@ -1,21 +1,12 @@
 from cifparse.functions.field import extract_field
-from cifparse.functions.records import partition
 
 from .appl_type import ApplicationType as a_type
 from .record_base import RecordBase
-from .table_base import process_table
 
 from .runway.primary import Primary
 from .runway.continuation import Continuation
 from .runway.simulation import Simulation
 from .runway.widths import w_pri, w_con, w_sim
-
-from sqlite3 import Cursor
-
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 class Runway(RecordBase):
     primary: Primary | None
@@ -57,43 +48,3 @@ class Runway(RecordBase):
             "continuation": [item.to_dict() for item in self.continuation],
             "simulation": [item.to_dict() for item in self.simulation],
         }
-
-
-class Runways:
-    records: list[Runway]
-
-    def __init__(self, runway_lines: list[str]):
-        self.records = []
-
-        logger.info("Parsing Runways")
-        runway_partitioned = partition(runway_lines, 0, 21)
-        for runway_partition in runway_partitioned:
-            runway = Runway(runway_partition)
-            self.records.append(runway)
-
-    def to_dict(self) -> list[dict]:
-        result = []
-        for record in self.records:
-            result.append(record.to_dict())
-        return result
-
-    def to_db(self, db_cursor: Cursor) -> None:
-        primary = []
-        continuation = []
-        simulation = []
-
-        logger.info("Processing Runways")
-        for runway in self.records:
-            if runway.has_primary():
-                primary.append(runway.primary)
-            if runway.has_continuation():
-                continuation.extend(runway.continuation)
-            if runway.has_simulation():
-                simulation.extend(runway.simulation)
-
-        if primary:
-            process_table(db_cursor, primary)
-        if continuation:
-            process_table(db_cursor, continuation)
-        if simulation:
-            process_table(db_cursor, simulation)

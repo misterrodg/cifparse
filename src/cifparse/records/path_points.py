@@ -1,20 +1,11 @@
 from cifparse.functions.field import extract_field
-from cifparse.functions.records import partition
 
 from .appl_type import ApplicationType as a_type
 from .record_base import RecordBase
-from .table_base import process_table
 
 from .path_point.primary import Primary
 from .path_point.continuation import Continuation
 from .path_point.widths import w_pri, w_con
-
-from sqlite3 import Cursor
-
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 class PathPoint(RecordBase):
     primary: Primary | None
@@ -47,38 +38,3 @@ class PathPoint(RecordBase):
             "primary": self.primary.to_dict(),
             "continuation": [item.to_dict() for item in self.continuation],
         }
-
-
-class PathPoints:
-    records: list[PathPoint]
-
-    def __init__(self, path_point_lines: list[str]):
-        self.records = []
-
-        logger.info("Parsing Path Points")
-        path_point_partitioned = partition(path_point_lines, 0, 26)
-        for path_point_partition in path_point_partitioned:
-            path_point = PathPoint(path_point_partition)
-            self.records.append(path_point)
-
-    def to_dict(self) -> list[dict]:
-        result = []
-        for record in self.records:
-            result.append(record.to_dict())
-        return result
-
-    def to_db(self, db_cursor: Cursor) -> None:
-        primary = []
-        continuation = []
-
-        logger.info("Processing Path Points")
-        for navaid in self.records:
-            if navaid.has_primary():
-                primary.append(navaid.primary)
-            if navaid.has_continuation():
-                continuation.extend(navaid.continuation)
-
-        if primary:
-            process_table(db_cursor, primary)
-        if continuation:
-            process_table(db_cursor, continuation)

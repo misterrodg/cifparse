@@ -1,9 +1,7 @@
 from cifparse.functions.field import extract_field
-from cifparse.functions.records import partition
 
 from .appl_type import ApplicationType as a_type
 from .record_base import RecordBase
-from .table_base import process_table
 
 from .vhf_navaid.primary import Primary
 from .vhf_navaid.continuation import Continuation
@@ -12,13 +10,6 @@ from .vhf_navaid.planning import Planning
 from .vhf_navaid.planning_continuation import PlanningContinuation
 from .vhf_navaid.limitation import Limitation
 from .vhf_navaid.widths import w_pri, w_con, w_sim, w_pla, w_lim
-
-from sqlite3 import Cursor
-
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 class VHFNavaid(RecordBase):
     primary: Primary | None
@@ -97,58 +88,3 @@ class VHFNavaid(RecordBase):
             ],
             "limitation": [item.to_dict() for item in self.limitation],
         }
-
-
-class VHFNavaids:
-    records: list[VHFNavaid]
-
-    def __init__(self, vhf_navaid_lines: list[str]):
-        self.records = []
-
-        logger.info("Parsing VHF Navaids")
-        vhf_navaid_partitioned = partition(vhf_navaid_lines, 0, 21)
-        for vhf_navaid_partition in vhf_navaid_partitioned:
-            vhf_navaid = VHFNavaid(vhf_navaid_partition)
-            self.records.append(vhf_navaid)
-
-    def to_dict(self) -> list[dict]:
-        result = []
-        for record in self.records:
-            result.append(record.to_dict())
-        return result
-
-    def to_db(self, db_cursor: Cursor) -> None:
-        primary = []
-        continuation = []
-        simulation = []
-        planning = []
-        planning_continuation = []
-        limitation = []
-
-        logger.info("Processing VHF Navaids")
-        for navaid in self.records:
-            if navaid.has_primary():
-                primary.append(navaid.primary)
-            if navaid.has_continuation():
-                continuation.extend(navaid.continuation)
-            if navaid.has_simulation():
-                simulation.extend(navaid.simulation)
-            if navaid.has_planning():
-                planning.extend(navaid.planning)
-            if navaid.has_planning_continuation():
-                planning_continuation.extend(navaid.planning_continuation)
-            if navaid.has_limitation():
-                limitation.extend(navaid.limitation)
-
-        if primary:
-            process_table(db_cursor, primary)
-        if continuation:
-            process_table(db_cursor, continuation)
-        if simulation:
-            process_table(db_cursor, simulation)
-        if planning:
-            process_table(db_cursor, planning)
-        if planning_continuation:
-            process_table(db_cursor, planning_continuation)
-        if limitation:
-            process_table(db_cursor, limitation)

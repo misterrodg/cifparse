@@ -1,21 +1,12 @@
 from cifparse.functions.field import extract_field
-from cifparse.functions.records import partition
 
 from .appl_type import ApplicationType as a_type
 from .record_base import RecordBase
-from .table_base import process_table
 
 from .flight_planning.primary import Primary
 from .flight_planning.continuation import Continuation
 from .flight_planning.time import Time
 from .flight_planning.widths import w_pri, w_con, w_tim
-
-from sqlite3 import Cursor
-
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 class FlightPlanning(RecordBase):
     primary: Primary | None
@@ -57,43 +48,3 @@ class FlightPlanning(RecordBase):
             "continuation": [item.to_dict() for item in self.continuation],
             "time": [item.to_dict() for item in self.time],
         }
-
-
-class FlightPlannings:
-    records: list[FlightPlanning]
-
-    def __init__(self, flight_planning_lines: list[str]):
-        self.records = []
-
-        logger.info("Parsing Flight Plannings")
-        flight_planning_partitioned = partition(flight_planning_lines, 0, 69)
-        for flight_planning_partition in flight_planning_partitioned:
-            flight_planning = FlightPlanning(flight_planning_partition)
-            self.records.append(flight_planning)
-
-    def to_dict(self) -> list[dict]:
-        result = []
-        for record in self.records:
-            result.append(record.to_dict())
-        return result
-
-    def to_db(self, db_cursor: Cursor) -> None:
-        primary = []
-        continuation = []
-        time = []
-
-        logger.info("Processing Flight Plannings")
-        for flight_planning in self.records:
-            if flight_planning.has_primary():
-                primary.append(flight_planning.primary)
-            if flight_planning.has_continuation():
-                continuation.extend(flight_planning.continuation)
-            if flight_planning.has_time():
-                time.extend(flight_planning.time)
-
-        if primary:
-            process_table(db_cursor, primary)
-        if continuation:
-            process_table(db_cursor, continuation)
-        if time:
-            process_table(db_cursor, time)

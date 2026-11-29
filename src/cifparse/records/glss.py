@@ -1,20 +1,11 @@
 from cifparse.functions.field import extract_field
-from cifparse.functions.records import partition
 
 from .appl_type import ApplicationType as a_type
 from .record_base import RecordBase
-from .table_base import process_table
 
 from .gls.primary import Primary
 from .gls.continuation import Continuation
 from .gls.widths import w_pri, w_con
-
-from sqlite3 import Cursor
-
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 class GLS(RecordBase):
     primary: Primary | None
@@ -47,38 +38,3 @@ class GLS(RecordBase):
             "primary": self.primary.to_dict(),
             "continuation": [item.to_dict() for item in self.continuation],
         }
-
-
-class GLSs:
-    records: list[GLS]
-
-    def __init__(self, gls_lines: list[str]):
-        self.records = []
-
-        logger.info("Parsing GLSs")
-        gls_partitioned = partition(gls_lines, 0, 21)
-        for gls_partition in gls_partitioned:
-            gls = GLS(gls_partition)
-            self.records.append(gls)
-
-    def to_dict(self) -> list[dict]:
-        result = []
-        for record in self.records:
-            result.append(record.to_dict())
-        return result
-
-    def to_db(self, db_cursor: Cursor) -> None:
-        primary = []
-        continuation = []
-
-        logger.info("Processing GLSs")
-        for gls in self.records:
-            if gls.has_primary():
-                primary.append(gls.primary)
-            if gls.has_continuation():
-                continuation.extend(gls.continuation)
-
-        if primary:
-            process_table(db_cursor, primary)
-        if continuation:
-            process_table(db_cursor, continuation)

@@ -1,22 +1,13 @@
 from cifparse.functions.field import extract_field
-from cifparse.functions.records import partition
 
 from .appl_type import ApplicationType as a_type
 from .record_base import RecordBase
-from .table_base import process_table
 
 from .airport.primary import Primary
 from .airport.continuation import Continuation
 from .airport.planning import Planning
 from .airport.planning_continuation import PlanningContinuation
 from .airport.widths import w_pri, w_con, w_pla
-
-from sqlite3 import Cursor
-
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 class Airport(RecordBase):
     primary: Primary | None
@@ -75,48 +66,3 @@ class Airport(RecordBase):
                 item.to_dict() for item in self.planning_continuation
             ],
         }
-
-
-class Airports:
-    records: list[Airport]
-
-    def __init__(self, airport_lines: list[str]):
-        self.records = []
-
-        logger.info("Parsing Airports")
-        airport_partitioned = partition(airport_lines, 0, 21)
-        for airport_partition in airport_partitioned:
-            airport = Airport(airport_partition)
-            self.records.append(airport)
-
-    def to_dict(self) -> list[dict]:
-        result = []
-        for record in self.records:
-            result.append(record.to_dict())
-        return result
-
-    def to_db(self, db_cursor: Cursor) -> None:
-        primary = []
-        continuation = []
-        planning = []
-        planning_continuation = []
-
-        logger.info("Processing Airports")
-        for airport in self.records:
-            if airport.has_primary():
-                primary.append(airport.primary)
-            if airport.has_continuation():
-                continuation.extend(airport.continuation)
-            if airport.has_planning():
-                planning.extend(airport.planning)
-            if airport.has_planning_continuation():
-                planning_continuation.extend(airport.planning_continuation)
-
-        if primary:
-            process_table(db_cursor, primary)
-        if continuation:
-            process_table(db_cursor, continuation)
-        if planning:
-            process_table(db_cursor, planning)
-        if planning_continuation:
-            process_table(db_cursor, planning_continuation)

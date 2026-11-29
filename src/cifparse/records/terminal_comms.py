@@ -1,21 +1,12 @@
 from cifparse.functions.field import extract_field
-from cifparse.functions.records import partition
 
 from .appl_type import ApplicationType as a_type
 from .record_base import RecordBase
-from .table_base import process_table
 
 from .terminal_comm.primary import Primary
 from .terminal_comm.continuation import Continuation
 from .terminal_comm.time import Time
 from .terminal_comm.widths import w_pri, w_con, w_tim
-
-from sqlite3 import Cursor
-
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 class TerminalComm(RecordBase):
     primary: Primary | None
@@ -57,43 +48,3 @@ class TerminalComm(RecordBase):
             "continuation": [item.to_dict() for item in self.continuation],
             "time": [item.to_dict() for item in self.time],
         }
-
-
-class TerminalComms:
-    records: list[TerminalComm]
-
-    def __init__(self, terminal_comm_lines: list[str]):
-        self.records = []
-
-        logger.info("Parsing Terminal Comms")
-        terminal_comm_partitioned = partition(terminal_comm_lines, 0, 25)
-        for terminal_comm_partition in terminal_comm_partitioned:
-            terminal_comm = TerminalComm(terminal_comm_partition)
-            self.records.append(terminal_comm)
-
-    def to_dict(self) -> list[dict]:
-        result = []
-        for record in self.records:
-            result.append(record.to_dict())
-        return result
-
-    def to_db(self, db_cursor: Cursor) -> None:
-        primary = []
-        continuation = []
-        time = []
-
-        logger.info("Processing Terminal Comms")
-        for terminal_comm in self.records:
-            if terminal_comm.has_primary():
-                primary.append(terminal_comm.primary)
-            if terminal_comm.has_continuation():
-                continuation.extend(terminal_comm.continuation)
-            if terminal_comm.has_time():
-                time.extend(terminal_comm.time)
-
-        if primary:
-            process_table(db_cursor, primary)
-        if continuation:
-            process_table(db_cursor, continuation)
-        if time:
-            process_table(db_cursor, time)

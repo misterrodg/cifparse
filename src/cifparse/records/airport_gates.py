@@ -1,20 +1,11 @@
 from cifparse.functions.field import extract_field
-from cifparse.functions.records import partition
 
 from .appl_type import ApplicationType as a_type
 from .record_base import RecordBase
-from .table_base import process_table
 
 from .airport_gate.primary import Primary
 from .airport_gate.continuation import Continuation
 from .airport_gate.widths import w_pri, w_con
-
-from sqlite3 import Cursor
-
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 class Gate(RecordBase):
     primary: Primary | None
@@ -47,38 +38,3 @@ class Gate(RecordBase):
             "primary": self.primary.to_dict(),
             "continuation": [item.to_dict() for item in self.continuation],
         }
-
-
-class Gates:
-    records: list[Gate]
-
-    def __init__(self, gate_lines: list[str]):
-        self.records = []
-
-        logger.info("Parsing Gates")
-        gate_partitioned = partition(gate_lines, 0, 21)
-        for gate_partition in gate_partitioned:
-            gate = Gate(gate_partition)
-            self.records.append(gate)
-
-    def to_dict(self) -> list[dict]:
-        result = []
-        for record in self.records:
-            result.append(record.to_dict())
-        return result
-
-    def to_db(self, db_cursor: Cursor) -> None:
-        primary = []
-        continuation = []
-
-        logger.info("Processing Gates")
-        for gate in self.records:
-            if gate.has_primary():
-                primary.append(gate.primary)
-            if gate.has_continuation():
-                continuation.extend(gate.continuation)
-
-        if primary:
-            process_table(db_cursor, primary)
-        if continuation:
-            process_table(db_cursor, continuation)

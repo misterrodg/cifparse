@@ -1,20 +1,11 @@
 from cifparse.functions.field import extract_field
-from cifparse.functions.records import partition
 
 from .appl_type import ApplicationType as a_type
 from .record_base import RecordBase
-from .table_base import process_table
 
 from .msa.primary import Primary
 from .msa.continuation import Continuation
 from .msa.widths import w_pri, w_con
-
-from sqlite3 import Cursor
-
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 class MSA(RecordBase):
     primary: Primary | None
@@ -47,38 +38,3 @@ class MSA(RecordBase):
             "primary": self.primary.to_dict(),
             "continuation": [item.to_dict() for item in self.continuation],
         }
-
-
-class MSAs:
-    records: list[MSA]
-
-    def __init__(self, msa_lines: list[str]):
-        self.records = []
-
-        logger.info("Parsing MSAs")
-        msa_partitioned = partition(msa_lines, 6, 23)
-        for msa_partition in msa_partitioned:
-            msa = MSA(msa_partition)
-            self.records.append(msa)
-
-    def to_dict(self) -> list[dict]:
-        result = []
-        for record in self.records:
-            result.append(record.to_dict())
-        return result
-
-    def to_db(self, db_cursor: Cursor) -> None:
-        primary = []
-        continuation = []
-
-        logger.info("Processing MSAs")
-        for msa in self.records:
-            if msa.has_primary():
-                primary.append(msa.primary)
-            if msa.has_continuation():
-                continuation.extend(msa.continuation)
-
-        if primary:
-            process_table(db_cursor, primary)
-        if continuation:
-            process_table(db_cursor, continuation)
