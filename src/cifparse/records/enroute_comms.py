@@ -1,6 +1,6 @@
 from cifparse.functions.field import extract_field
 
-from .appl_type import ApplicationType as a_type
+from .application_type import ApplicationType as a_type
 from .record_base import RecordBase
 
 from .enroute_comm.primary import Primary
