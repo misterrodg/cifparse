@@ -7,6 +7,7 @@ from .msa.primary import Primary
 from .msa.continuation import Continuation
 from .msa.widths import w_pri, w_con
 
+
 class MSA(RecordBase):
     _sub_type_attrs: tuple = (
         "primary",
@@ -31,9 +32,3 @@ class MSA(RecordBase):
                     continuation = Continuation()
                     self.continuation.append(continuation.from_line(line))
                     continue
-
-    def __repr__(self):
-        pri = ": primary: {{...}}" if self.primary else ""
-        con = ", continuation: [...]" if self.continuation else ""
-        return f"\n{self.__class__.__name__}{pri}{con}"
-

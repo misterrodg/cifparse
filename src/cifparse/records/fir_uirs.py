@@ -7,6 +7,7 @@ from .fir_uir.primary import Primary
 from .fir_uir.continuation import Continuation
 from .fir_uir.widths import w_pri, w_con
 
+
 class FIRUIR(RecordBase):
     _sub_type_attrs: tuple = (
         "primary",
@@ -31,9 +32,3 @@ class FIRUIR(RecordBase):
                     continuation = Continuation()
                     self.continuation.append(continuation.from_line(line))
                     continue
-
-    def __repr__(self):
-        pri = ": primary: {{...}}" if self.primary else ""
-        con = ", continuation: [...]" if self.continuation else ""
-        return f"\n{self.__class__.__name__}{pri}{con}"
-

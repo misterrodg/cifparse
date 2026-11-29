@@ -7,6 +7,7 @@ from .gls.primary import Primary
 from .gls.continuation import Continuation
 from .gls.widths import w_pri, w_con
 
+
 class GLS(RecordBase):
     _sub_type_attrs: tuple = (
         "primary",
@@ -31,9 +32,3 @@ class GLS(RecordBase):
                     continuation = Continuation()
                     self.continuation.append(continuation.from_line(line))
                     continue
-
-    def __repr__(self):
-        pri = ": primary: {{...}}" if self.primary else ""
-        con = ", continuation: [...]" if self.continuation else ""
-        return f"\n{self.__class__.__name__}{pri}{con}"
-

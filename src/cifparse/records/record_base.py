@@ -1,9 +1,11 @@
 from abc import ABC
 from typing import Any
 
+from .sub_type import SubType
+
 
 class RecordBase(ABC):
-    _sub_type_attrs: tuple
+    _sub_type_attrs: tuple[SubType]
     primary: Any
     continuation: list[Any]
     combined: list[Any]
@@ -18,6 +20,30 @@ class RecordBase(ABC):
     planning_continuation: list[Any]
     simulation: list[Any]
     procedure: list[Any]
+
+    def __init_subclass__(cls, **kwargs):
+        super().__init_subclass__(**kwargs)
+        if "_sub_type_attrs" not in cls.__dict__:
+            raise TypeError(
+                f"{cls.__name__} must define a '_sub_type_attrs' class attribute."
+            )
+        valid = {st.value for st in SubType}
+        for name in cls._sub_type_attrs:
+            if name not in valid:
+                raise TypeError(
+                    f"{cls.__name__}._sub_type_attrs: {name!r} is not a valid SubType."
+                )
+
+    def __repr__(self) -> str:
+        parts = []
+        for i, name in enumerate(self._sub_type_attrs):
+            val = getattr(self, name, None)
+            if not val:
+                continue
+            prefix = ": " if i == 0 else ", "
+            suffix = "{{...}}" if not isinstance(val, list) else "[...]"
+            parts.append(f"{prefix}{name}: {suffix}")
+        return f"\n{self.__class__.__name__}{''.join(parts)}"
 
     def has_primary(self) -> bool:
         return self.primary is not None

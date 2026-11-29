@@ -9,6 +9,7 @@ from .heli_waypoint.planning import Planning
 from .heli_waypoint.planning_continuation import PlanningContinuation
 from .heli_waypoint.widths import w_pri, w_con, w_pla
 
+
 class HeliWaypoint(RecordBase):
     _sub_type_attrs: tuple = (
         "primary",
@@ -56,11 +57,3 @@ class HeliWaypoint(RecordBase):
                     )
                     was_last_planning = False
                     continue
-
-    def __repr__(self):
-        pri = ": primary: {{...}}" if self.primary else ""
-        con = ", continuation: [...]" if self.continuation else ""
-        pla = ", planning: [...]" if self.planning else ""
-        plc = ", planning_continuation: [...]" if self.planning_continuation else ""
-        return f"\n{self.__class__.__name__}{pri}{con}{pla}{plc}"
-

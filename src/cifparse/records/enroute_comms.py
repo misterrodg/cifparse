@@ -8,6 +8,7 @@ from .enroute_comm.combined import Combined
 from .enroute_comm.time import Time
 from .enroute_comm.widths import w_pri, w_com, w_tim
 
+
 class EnrouteComm(RecordBase):
     _sub_type_attrs: tuple = (
         "primary",
@@ -40,10 +41,3 @@ class EnrouteComm(RecordBase):
                     time = Time()
                     self.time.append(time.from_line(line))
                     continue
-
-    def __repr__(self):
-        pri = ": primary: {{...}}" if self.primary else ""
-        com = ", combined: [...]" if self.combined else ""
-        tim = ", time: [...]" if self.time else ""
-        return f"\n{self.__class__.__name__}{pri}{com}{tim}"
-

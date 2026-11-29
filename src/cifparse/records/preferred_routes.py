@@ -8,6 +8,7 @@ from .preferred_route.continuation import Continuation
 from .preferred_route.time import Time
 from .preferred_route.widths import w_pri, w_con, w_tim
 
+
 class PreferredRoute(RecordBase):
     _sub_type_attrs: tuple = (
         "primary",
@@ -40,10 +41,3 @@ class PreferredRoute(RecordBase):
                     time = Time()
                     self.time.append(time.from_line(line))
                     continue
-
-    def __repr__(self):
-        pri = ": primary: {{...}}" if self.primary else ""
-        con = ", continuation: [...]" if self.continuation else ""
-        tim = ", time: [...]" if self.time else ""
-        return f"\n{self.__class__.__name__}{pri}{con}{tim}"
-

@@ -8,6 +8,7 @@ from .loc_gs.continuation import Continuation
 from .loc_gs.simulation import Simulation
 from .loc_gs.widths import w_pri, w_con, w_sim
 
+
 class LOC_GS(RecordBase):
     _sub_type_attrs: tuple = (
         "primary",
@@ -40,10 +41,3 @@ class LOC_GS(RecordBase):
                     simulation = Simulation()
                     self.simulation.append(simulation.from_line(line))
                     continue
-
-    def __repr__(self):
-        pri = ": primary: {{...}}" if self.primary else ""
-        con = ", continuation: [...]" if self.continuation else ""
-        sim = ", simulation: [...]" if self.simulation else ""
-        return f"\n{self.__class__.__name__}{pri}{con}{sim}"
-

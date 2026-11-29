@@ -7,6 +7,7 @@ from .heli_taa.primary import Primary
 from .heli_taa.continuation import Continuation
 from .heli_taa.widths import w_pri, w_con
 
+
 class HeliTAA(RecordBase):
     _sub_type_attrs: tuple = (
         "primary",
@@ -31,9 +32,3 @@ class HeliTAA(RecordBase):
                     continuation = Continuation()
                     self.continuation.append(continuation.from_line(line))
                     continue
-
-    def __repr__(self):
-        pri = ": primary: {{...}}" if self.primary else ""
-        con = ", continuation: [...]" if self.continuation else ""
-        return f"\n{self.__class__.__name__}{pri}{con}"
-

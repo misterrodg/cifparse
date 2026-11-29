@@ -7,6 +7,7 @@ from .heli_msa.primary import Primary
 from .heli_msa.continuation import Continuation
 from .heli_msa.widths import w_pri, w_con
 
+
 class HeliMSA(RecordBase):
     _sub_type_attrs: tuple = (
         "primary",
@@ -31,9 +32,3 @@ class HeliMSA(RecordBase):
                     continuation = Continuation()
                     self.continuation.append(continuation.from_line(line))
                     continue
-
-    def __repr__(self):
-        pri = ": primary: {{...}}" if self.primary else ""
-        con = ", continuation: [...]" if self.continuation else ""
-        return f"\n{self.__class__.__name__}{pri}{con}"
-
