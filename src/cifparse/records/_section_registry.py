@@ -78,7 +78,7 @@ class SectionEntry:
     extra_kwargs: dict = field(default_factory=dict)
     after_db_hook: Callable | None = None
 
-    attr_name: str = field(init=False, default="")
+    attr_name: str = field(init=False)
 
     def __post_init__(self) -> None:
         self.attr_name = "_" + self.public_name
