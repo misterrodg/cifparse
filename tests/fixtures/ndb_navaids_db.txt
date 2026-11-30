@@ -1,0 +1,30 @@
+SCANDB       ADK   PA005300H  W N51521876W176403356                       E0070           NARMOUNT MOFFETT                 003551605
+SCANDB       ALJ   PA002330H  W N60284736W146351475                       E0180           NARORCA BAY                      003561605
+SCANDB       ANI   PA003590H  W N61352456W159355241                       E0140           NARANIAK                         003572002
+SCANDB       BCC   PA002120H  W N65102598W152122133                       E0190           NARBEAR CREEK                    003581605
+SCANDB       CGL   PA002120H  W N58213357W134415802                       E0200           NARCOGHLAN ISLAND                003591605
+SCANDB       CMJ   PA003960H  W N55203182W131412676                       E0210           NARCLAM COVE                     003601605
+SCANDB       CRN   PA002810H  W N61060630W155340713                       E0150           NARCAIRN MOUNTAIN                003611713
+SCANDB       CUN   PA002570H  W N64501890W147294228                       E0170           NARCHENA                         003622002
+SCANDB       CZF   PA002750H  W N61472536W165581222                       E0080           NARCAPE ROMANZOF                 003632306
+SCANDB       DGG   PA004290H MW N68015695W162541501                       E0150           NARRED DOG                       003641710
+SCANDB       DJN   PA003470H  W N64012444W145411258                       E0200           NARDELTA JUNCTION                003652002
+SCANDB       DUT   PA002830H  W N53541853W166325232                       E0090           NARDUTCH HARBOR                  003661608
+SCANDB       EEF   PA003910H  W N58101548W135152850                       E0200           NARELEPHANT                      003671605
+SCANDB       EHM   PA003850H  W N58392168W162042548                       E0120           NARCAPE NEWENHAM                 003681605
+SCANDB       ELF   PA003410H  W N55174614W162472127                       E0100           NARELFEE                         003692010
+SCANDB       FDV   PA005290H  W N64294109W165185435                       E0110           NARFORT DAVIS                    003702002
+SCANDB       GCR   PA004040H  W N60295552W145282808                       E0170           NARGLACIER RIVER                 003712108
+SCANDB       HBT   PA003900H  W N55185640W160310622                       E0110           NARBORLAND                       003721810
+SCANDB       HHM   PA003560H  W N66540455W162335178                       E0110           NARHOTHAM                        003732002
+SCANDB       ICW   PA005250H  W N64324449W149043676                       E0130           NARICE POOL                      003742512
+SCANDB       ILI   PA004110H  W N59445308W154543470                       E0140           NARILIAMNA                       003752002
+SCANDB       LUR   PA003850H  W N68521652W166043362                       E0070           NARCAPE LISBURNE                 003762312
+SCANDB       MHM   PA002270H  W N63530199W152185826                       E0170           NARMINCHUMINA                    003772602
+SCANDB       MNL   PA005240H MW N61072722W146210807                       E0190           NARMINERAL CREEK                 003782112
+SCANDB       OCC   PA003850H  W N59323710W139434141                       E0200           NAROCEAN CAPE                    003792002
+SCANDB       OQK   PA004140H MW N67341240W162582145                       E0110           NARNOATAK                        003801812
+SCANDB       OSE   PA002510H  W N60472871W161522194                       E0110           NAROSCARVILLE                    003812012
+SCANDB       PDN   PA003710H  W N56571542W158385124                       E0160           NARPORT HEIDEN                   003821605
+SCANDB       PR    CY002180H MW N54154808W130252618                       E0250           NARPRINCE RUPERT                 003831703
+SCANDB       PYC   PA002900H MW N70194094W149380720                       E0160           NARPITSAND                       003841808

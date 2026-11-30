@@ -1,0 +1,30 @@
+SCANURPAMBIRCH     A00101L    G N64311700W146093100                              00500A04999MBIRCH MOA                     148051703
+SCANURPAMBIRCH     A00102C                                                                         FAA ANCHORAGE ARTCC     148061703
+SCANURPAMBIRCH     A00200L    G N64245500W145420700                                                                        148071703
+SCANURPAMBIRCH     A00300L    G N64142019W146005411                                                                        148081812
+SCANURPAMBIRCH     A00400L    G N64142603W146012140                                                                        148091812
+SCANURPAMBIRCH     A00500L    G N64153102W146033587                                                                        148101812
+SCANURPAMBIRCH     A00600L    G N64155997W146045678                                                                        148111812
+SCANURPAMBIRCH     A00700L    G N64160546W146052231                                                                        148121812
+SCANURPAMBIRCH     A00800L    G N64160825W146054925                                                                        148131812
+SCANURPAMBIRCH     A00900L    G N64160812W146061868                                                                        148141812
+SCANURPAMBIRCH     A01000L    G N64160518W146064774                                                                        148151812
+SCANURPAMBIRCH     A01100L    G N64161322W146071653                                                                        148161812
+SCANURPAMBIRCH     A01200L    G N64161518W146073083                                                                        148171812
+SCANURPAMBIRCH     A01300L    G N64161575W146074426                                                                        148181812
+SCANURPAMBIRCH     A01400L    G N64161447W146081223                                                                        148191812
+SCANURPAMBIRCH     A01500L    G N64161115W146083420                                                                        148201812
+SCANURPAMBIRCH     A01600L    G N64160811W146084770                                                                        148211812
+SCANURPAMBIRCH     A01700L    G N64160239W146090374                                                                        148221812
+SCANURPAMBIRCH     A01800L    G N64155824W146095787                                                                        148231812
+SCANURPAMBIRCH     A01900L    G N64155867W146101636                                                                        148241812
+SCANURPAMBIRCH     A02000L    G N64161048W146104495                                                                        148251812
+SCANURPAMBIRCH     A02100L    G N64162539W146113707                                                                        148261812
+SCANURPAMBIRCH     A02200L    G N64162823W146114977                                                                        148271812
+SCANURPAMBIRCH     A02300L    G N64163230W146121712                                                                        148281812
+SCANURPAMBIRCH     A02400L    G N64164022W146124606                                                                        148291812
+SCANURPAMBIRCH     A02500L    G N64171933W146143526                                                                        148301812
+SCANURPAMBIRCH     A02600L    G N64172628W146150329                                                                        148311812
+SCANURPAMBIRCH     A02700L    G N64172900W146152323                                                                        148321812
+SCANURPAMBIRCH     A02800L    G N64173011W146154351                                                                        148331812
+SCANURPAMBIRCH     A02900L    G N64172982W146160217                                                                        148341812

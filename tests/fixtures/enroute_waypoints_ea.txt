@@ -1,0 +1,30 @@
+SCANEAENRT   AAITT PA0    W     N61364939W149535290                       E0141     NAR           AAITT                    003972605
+SCANEAENRT   ACADN CY0    W     N44400000W064000000                       W0161     NAR           ACADN                    003982605
+SCANEAENRT   ACATE PA0    W   L N59425093W162330970                       E0089     NAR           ACATE                    003992605
+SCANEAENRT   ACIGE PA0    C   L N60262330W151460804                       E0134     NAR           ACIGE                    004002605
+SCANEAENRT   ACKBR PA0    W     N51531728W176552124                       E0032     NAR           ACKBR                    004012605
+SCANEAENRT   ACRAN PA0    C   L N61042058W156292721                       E0115     NAR           ACRAN                    004022605
+SCANEAENRT   ADDAR PA0    W     N58204742W134305671                       E0176     NAR           ADDAR                    004032605
+SCANEAENRT   ADECE PA0    W     N60444346W151473509                       E0134     NAR           ADECE                    004042605
+SCANEAENRT   ADITE PA0    W     N58160116W134223568                       E0176     NAR           ADITE                    004052605
+SCANEAENRT   ADMRL PA0    W     N58110941W134392207                       E0176     NAR           ADMRL                    004062605
+SCANEAENRT   ADOZE PA0    W     N68065968W162492091                       E0080     NAR           ADOZE                    004072605
+SCANEAENRT   ADREW PA0    C   H N69101083W141000913                       E0169     NAR           ADREW                    004082605
+SCANEAENRT   ADTOQ PA0    W     N70235568W150435305                       E0132     NAR           ADTOQ                    004092605
+SCANEAENRT   ADVIK CY0    W     N45080400W074463300                       W0130     NAR           ADVIK                    004102605
+SCANEAENRT   AERIE PA0    W     N64341379W165500688                       E0070     NAR           AERIE                    004112605
+SCANEAENRT   AFWAF PA0    R   L N59533689W151241832                       E0135     NAR           AFWAF                    004122605
+SCANEAENRT   AGDOX CY0    W     N43170338W079061601                       W0102     NAR           AGDOX                    004132605
+SCANEAENRT   AGESE PA0    W     N55324419W132023413                       E0173     NAR           AGESE                    004142605
+SCANEAENRT   AGMIV PA0    R     N61452207W166052619                       E0072     NAR           AGMIV-MIL                004152605
+SCANEAENRT   AGUCI PA0    W     N59122223W135283573                       E0177     NAR           AGUCI                    004162605
+SCANEAENRT   AHFAX PA0    W     N68045297W162505246                       E0080     NAR           AHFAX                    004172605
+SCANEAENRT   AHVUH PA0    C   L N64251050W156332779                       E0114     NAR           AHVUH                    004182605
+SCANEAENRT   AICAP PA0    W     N61102770W149594690                       E0141     NAR           AICAP                    004192605
+SCANEAENRT   AIDIN PA0    W     N58101478W134290778                       E0176     NAR           AIDIN                    004202605
+SCANEAENRT   AIDOT PA0    W     N55312761W132191734                       E0173     NAR           AIDOT                    004212605
+SCANEAENRT   AILED PA0    W     N55411161W132515521                       E0173     NAR           AILED                    004222605
+SCANEAENRT   AILEE PA0    C   L N63360004W149322346                       E0143     NAR           AILEE                    004232605
+SCANEAENRT   AKBOY PA0    W     N60171797W145171849                       E0156     NAR           AKBOY                    004242605
+SCANEAENRT   AKCAP PA0    W   L N59273623W135185639                       E0177     NAR           AKCAP                    004252605
+SCANEAENRT   AKCAR PA0    W   L N56113932W134001832                       E0173     NAR           AKCAR                    004262605

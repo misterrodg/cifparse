@@ -1,0 +1,5 @@
+HDR01FAACIFP18      001P013203964252607  17-JUN-202614:54:13  U.S.A. DOT FAA                                                80DD6736
+HDR02                                 FEDERAL AVIATION ADMINISTRATION                                                               
+HDR03                                 AERONAUTICAL INFORMATION SERVICES                                                             
+HDR04                                 CODED INSTRUMENT FLIGHT PROCEDURES VOLUME 2607  EFFECTIVE 09 JUL 2026                         
+HDR05                                 REPORT DATA ERRORS TO FAA                 TEL 800 638 8972                                    
