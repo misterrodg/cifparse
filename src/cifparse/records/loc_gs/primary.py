@@ -78,7 +78,7 @@ class Primary(Base):
         self.support_sub_code = extract_field(line, w_pri.support_sub_code)
         return self
 
-    def ordered_fields(self) -> dict:
+    def ordered_fields(self) -> list:
         result = []
         result.extend(super().ordered_leading())
         result.extend(
@@ -108,31 +108,3 @@ class Primary(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "frequency": self.frequency,
-            "runway_id": self.runway_id,
-            "loc_lat": self.loc_lat,
-            "loc_lon": self.loc_lon,
-            "true": self.true,
-            "loc_bearing": self.loc_bearing,
-            "gs_lat": self.gs_lat,
-            "gs_lon": self.gs_lon,
-            "loc_dist": self.loc_dist,
-            "plus_minus": self.plus_minus,
-            "gs_thr_dist": self.gs_thr_dist,
-            "loc_width": self.loc_width,
-            "gs_angle": self.gs_angle,
-            "mag_var": self.mag_var,
-            "tch": self.tch,
-            "gs_elevation": self.gs_elevation,
-            "support_fac": self.support_fac,
-            "support_region": self.support_region,
-            "support_sec_code": self.support_sec_code,
-            "support_sub_code": self.support_sub_code,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

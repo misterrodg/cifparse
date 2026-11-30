@@ -80,29 +80,3 @@ class Base(TableBase):
         result.extend(self.ordered_leading())
         result.extend(self.ordered_trailing())
         return result
-
-    def get_leading_dict(self) -> dict:
-        return {
-            "st": self.st,
-            "area": self.area,
-            "sec_code": self.sec_code,
-            "sub_code": self.sub_code,
-            "environment_id": self.environment_id,
-            "environment_region": self.environment_region,
-            "dup_ind": self.dup_ind,
-            "point_id": self.point_id,
-            "point_region": self.point_region,
-            "point_sec_code": self.point_sec_code,
-            "point_sub_code": self.point_sub_code,
-        }
-
-    def get_trailing_dict(self) -> dict:
-        return {
-            "record_number": self.record_number,
-            "cycle_data": self.cycle_data,
-        }
-
-    def to_dict(self) -> dict:
-        leading = self.get_leading_dict()
-        trailing = self.get_trailing_dict()
-        return {**leading, **trailing}

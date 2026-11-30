@@ -67,7 +67,7 @@ class Continuation(Base):
         self.rte_qual_2 = extract_field(line, w_con.rte_qual_2)
         return self
 
-    def ordered_fields(self) -> dict:
+    def ordered_fields(self) -> list:
         result = []
         result.extend(super().ordered_leading())
         result.extend(
@@ -93,27 +93,3 @@ class Continuation(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "application": self.application,
-            "dh_cat_a": self.dh_cat_a,
-            "dh_cat_b": self.dh_cat_b,
-            "dh_cat_c": self.dh_cat_c,
-            "dh_cat_d": self.dh_cat_d,
-            "mda_cat_a": self.mda_cat_a,
-            "mda_cat_b": self.mda_cat_b,
-            "mda_cat_c": self.mda_cat_c,
-            "mda_cat_d": self.mda_cat_d,
-            "tch": self.tch,
-            "alt_desc": self.alt_desc,
-            "loc_alt": self.loc_alt,
-            "vert_angle": self.vert_angle,
-            "rnp": self.rnp,
-            "rte_qual_1": self.rte_qual_1,
-            "rte_qual_2": self.rte_qual_2,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

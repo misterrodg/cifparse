@@ -75,7 +75,7 @@ class Continuation(Base):
         self.tch = extract_field(line, w_con.tch)
         return self
 
-    def ordered_fields(self) -> dict:
+    def ordered_fields(self) -> list:
         result = []
         result.extend(super().ordered_leading())
         result.extend(
@@ -104,30 +104,3 @@ class Continuation(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "application": self.application,
-            "fac_char": self.fac_char,
-            "baz_lat": self.baz_lat,
-            "baz_lon": self.baz_lon,
-            "true": self.true,
-            "baz_mag_bearing": self.baz_mag_bearing,
-            "dp_lat": self.dp_lat,
-            "dp_lon": self.dp_lon,
-            "baz_dist": self.baz_dist,
-            "plus_minus": self.plus_minus,
-            "pro_right": self.pro_right,
-            "pro_left": self.pro_left,
-            "cov_right": self.cov_right,
-            "cov_left": self.cov_left,
-            "baz_true_bearing": self.baz_true_bearing,
-            "baz_source": self.baz_source,
-            "az_true_bearing": self.az_true_bearing,
-            "az_source": self.az_source,
-            "tch": self.tch,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

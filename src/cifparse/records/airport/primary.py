@@ -78,7 +78,7 @@ class Primary(Base):
         self.airport_name = extract_field(line, w_pri.airport_name)
         return self
 
-    def ordered_fields(self) -> dict:
+    def ordered_fields(self) -> list:
         result = []
         result.extend(super().ordered_leading())
         result.extend(
@@ -108,31 +108,3 @@ class Primary(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "fl": self.fl,
-            "limit_alt": self.limit_alt,
-            "longest": self.longest,
-            "is_ifr": self.is_ifr,
-            "longest_surface": self.longest_surface,
-            "lat": self.lat,
-            "lon": self.lon,
-            "mag_var": self.mag_var,
-            "elevation": self.elevation,
-            "speed_limit": self.speed_limit,
-            "rec_vhf": self.rec_vhf,
-            "rec_vhf_region": self.rec_vhf_region,
-            "transition_alt": self.transition_alt,
-            "transition_level": self.transition_level,
-            "usage": self.usage,
-            "time_zone": self.time_zone,
-            "daylight_ind": self.daylight_ind,
-            "mag_true": self.mag_true,
-            "datum_code": self.datum_code,
-            "airport_name": self.airport_name,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

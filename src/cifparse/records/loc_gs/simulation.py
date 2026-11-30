@@ -48,6 +48,8 @@ class Simulation(Base):
         self.app_ident_4 = extract_field(line, w_sim.app_ident_4)
         self.app_ident_5 = extract_field(line, w_sim.app_ident_5)
 
+        return self
+
     def ordered_fields(self) -> list:
         result = []
         result.extend(super().ordered_leading())
@@ -68,21 +70,3 @@ class Simulation(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "application": self.application,
-            "fac_char": self.fac_char,
-            "true_bearing": self.true_bearing,
-            "source": self.source,
-            "beam_width": self.beam_width,
-            "app_ident_1": self.app_ident_1,
-            "app_ident_2": self.app_ident_2,
-            "app_ident_3": self.app_ident_3,
-            "app_ident_4": self.app_ident_4,
-            "app_ident_5": self.app_ident_5,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

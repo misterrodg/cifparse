@@ -60,7 +60,9 @@ class Primary(Base):
         self.vert_sep_4 = extract_field(line, w_pri.vert_sep_4)
         self.level_to_4 = extract_field(line, w_pri.level_to_4)
 
-    def ordered_fields(self) -> dict:
+        return self
+
+    def ordered_fields(self) -> list:
         result = []
         result.extend(super().ordered_leading())
         result.extend(
@@ -84,25 +86,3 @@ class Primary(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "course_from": self.course_from,
-            "course_to": self.course_to,
-            "mt_ind": self.mt_ind,
-            "level_from_1": self.level_from_1,
-            "vert_sep_1": self.vert_sep_1,
-            "level_to_1": self.level_to_1,
-            "level_from_2": self.level_from_2,
-            "vert_sep_2": self.vert_sep_2,
-            "level_to_2": self.level_to_2,
-            "level_from_3": self.level_from_3,
-            "vert_sep_3": self.vert_sep_3,
-            "level_to_3": self.level_to_3,
-            "level_from_4": self.level_from_4,
-            "vert_sep_4": self.vert_sep_4,
-            "level_to_4": self.level_to_4,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

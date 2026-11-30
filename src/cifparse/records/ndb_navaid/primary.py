@@ -57,17 +57,3 @@ class Primary(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        base_dict = super().to_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "frequency": self.frequency,
-            "nav_class": self.nav_class,
-            "lat": self.lat,
-            "lon": self.lon,
-            "mag_var": self.mag_var,
-            "datum_code": self.datum_code,
-            "ndb_name": self.ndb_name,
-        }
-        return {**base_dict, **this_dict}

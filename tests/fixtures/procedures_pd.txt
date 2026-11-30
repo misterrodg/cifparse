@@ -1,0 +1,30 @@
+SCANP PAAKPADINOTY14RW34  010ZIKEFPAPC0EY      DF                                             18000                        055702304
+SCANP PAAKPADINOTY14RW34  020BILNEPAPC0EY      TF                                                                          055712304
+SCANP PAAKPADINOTY14RW34  030INOTYPAEA0EE      TF                                                                          055722304
+SCANP PAAQPADPALMR54RW16  010         0        VA                     1638        + 00750     18000                        056051812
+SCANP PAAQPADPALMR54RW16  020BGQ  PAD 0VE  R   DF                                 + 04000                                  056061812
+SCANP PAAQPADPALMR54RW28  010         0        VA                     2773        + 00750     18000                        056071812
+SCANP PAAQPADPALMR54RW28  020BGQ  PAD 0VE  L   DF                                 + 04000                                  056081812
+SCANP PAAQPADPALMR54RW34  010         0        VA                     3438        + 00750     18000                        056091812
+SCANP PAAQPADPALMR54RW34  020BGQ  PAD 0VE  L   DF                                 + 04000                                  056101812
+SCANP PACDPADCHUNA21RW08  010         0        VA                     0828        + 01000     18000                        061292010
+SCANP PACDPADCHUNA21RW08  020ELF  PADB0N   L   CFYCDB PA      3332001828000100D                                            061302010
+SCANP PACDPADCHUNA21RW08  030CHUNAPAEA0EE      TF                                                                          061312010
+SCANP PACDPADCHUNA21RW15  010         0        VA                     1464        + 01000     18000                        061322010
+SCANP PACDPADCHUNA21RW15  020ELF  PADB0N   L   CFYCDB PA      3332001831500100D                                            061332010
+SCANP PACDPADCHUNA21RW15  030CHUNAPAEA0EE      TF                                                                          061342010
+SCANP PACDPADCHUNA21RW26  010         0        VI                     2750                    18000                        061352010
+SCANP PACDPADCHUNA21RW26  020CHUNAPAEA0EE      CF CDB PA      2467030024320220D                                            061362010
+SCANP PACDPADCHUNA21RW33  010         0        VA                     3264        + 00500     18000                        061372010
+SCANP PACDPADCHUNA21RW33  020         0        VI                     2630                                                 061382010
+SCANP PACDPADCHUNA21RW33  030CHUNAPAEA0EE      CF CDB PA      2467030024320240D                                            061392010
+SCANP PACDPADCHUNA23MORDI 010CHUNAPAEA0E       IF                                             18000                        061402010
+SCANP PACDPADCHUNA23MORDI 020MORDIPAEA0EE      TF                                 + 09000                                  061412010
+SCANP PACDPADWETSI21RW08  010         0        VA                     0828        + 00500     18000                        061422010
+SCANP PACDPADWETSI21RW08  020         0    L   VIY                    3350                                                 061432010
+SCANP PACDPADWETSI21RW08  030WETSIPAEA0EE      CF CDB PA      0311010003100080D                                            061442010
+SCANP PACDPADWETSI21RW15  010         0        VA                     1463        + 00500     18000                        061452010
+SCANP PACDPADWETSI21RW15  020         0    L   VIY                    3350                                                 061462010
+SCANP PACDPADWETSI21RW15  030WETSIPAEA0EE      CF CDB PA      0311010003100080D                                            061472010
+SCANP PACDPADWETSI21RW26  010         0        VA                     2628        + 00500     18000                        061482010
+SCANP PACDPADWETSI21RW26  020CDB  PAD 0V       DF                                                                          061492010

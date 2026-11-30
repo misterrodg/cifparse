@@ -48,28 +48,8 @@ class Base(TableBase):
     def ordered_trailing(self) -> list:
         return ["record_number", "cycle_data"]
 
-    def ordered_fields(self) -> dict:
+    def ordered_fields(self) -> list:
         result = []
         result.extend(self.ordered_leading())
         result.extend(self.ordered_trailing())
         return result
-
-    def get_leading_dict(self) -> dict:
-        return {
-            "st": self.st,
-            "sec_code": self.sec_code,
-            "sub_code": self.sub_code,
-            "cruise_id": self.cruise_id,
-            "seq_no": self.seq_no,
-        }
-
-    def get_trailing_dict(self) -> dict:
-        return {
-            "record_number": self.record_number,
-            "cycle_data": self.cycle_data,
-        }
-
-    def to_dict(self) -> dict:
-        leading = self.get_leading_dict()
-        trailing = self.get_trailing_dict()
-        return {**leading, **trailing}

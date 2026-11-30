@@ -14,6 +14,3 @@ class PlanningContinuation(Primary):
 
     def ordered_fields(self) -> list:
         return super().ordered_fields()
-
-    def to_dict(self) -> dict:
-        return super().to_dict()

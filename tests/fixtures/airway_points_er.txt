@@ -1,0 +1,30 @@
+SCANER       A342        0120PINSOP EA0E   PO                         07551739     18000     60000                         031252605
+SCANER       A342        0130AMONDPAEA0E    O                         076512780773 18000     60000                         031262605
+SCANER       A342        0140DRAPPPAEA0E    O                         077525270778 18000     60000                         031272605
+SCANER       A342        0150CRYPTPAEA0E    O                         079927840802 18000     60000                         031282605
+SCANER       A342        0160CDB  PAD 0VE   O                                 0831                                         031292605
+SCANER       A590        0190SELDMP EA0E   PO                         06391171     18000     60000                         031302605
+SCANER       A590        0200PORGEPAEA0E    O                         062423870654 18000     60000                         031312605
+SCANER       A590        0210HAMNDPAEA0EE   O                                 0658                                         031322605
+SCANER       B233        0100GAL  PAD 0V    O                         26891920     18000     45000                         031332605
+SCANER       B233        0110SANGLPAEA0E    O                         266411992657 18000     45000                         031342605
+SCANER       B233        0120KUTALUHEA0EE   O                                 2644                                         031352605
+SCANER       B240        0100ERNIKUHEA0E    O                         09541029     18000     45000                         031362605
+SCANER       B240        0110IDRODPAEA0E    O                         096604240969 18000     45000                         031372605
+SCANER       B240        0120AVUBAPAEA0E    O                         096909460972 18000     45000                         031382605
+SCANER       B240        0130ENM  PAD 0VE   O                                 0983                                         031392605
+SCANER       B241        0100ENM  PAD 0V    O                         26191151     18000     45000                         031402605
+SCANER       B241        0110ENEGUPAEA0E    O                         260608362602 18000     45000                         031412605
+SCANER       B241        0120ROCETPAEA0E    O                         243519582594 18000     45000                         031422605
+SCANER       B241        0130RUSORP EA0EE   O                                 2409                                         031432605
+SCANER       B453        0160KURTTP EA0E   PO                         31170573     18000                                   031442605
+SCANER       B453        0170PETPACYEA0E    O                         310907183109 18000                                   031452605
+SCANER       B453        0180NAKBICYEA0E    O                         309907253099 18000                                   031462605
+SCANER       B453        0190METPACYEA0E    O                         308807283089 18000                                   031472605
+SCANER       B453        0200KATCHPAEA0E    O                         301147173078 18000                                   031482605
+SCANER       B453        0210MDO  PAD 0VE   O                                 2939                                         031492605
+SCANER       B757        0100KATCHPAEA0E    O                         28213055     UNKNN     60000                         031502605
+SCANER       B757        0110HMPTNPAEA0E    O                         276615902766 UNKNN     60000                         031512605
+SCANER       B757        0120GRIZZPAEA0E    O                         274106932741 UNKNN     60000                         031522605
+SCANER       B757        0130CJAYYPAEA0E    O                         272137442730 UNKNN     60000                         031532605
+SCANER       B757        0140EHM  PADB0NE  PO                                 2668                                         031542605

@@ -69,21 +69,3 @@ class Time(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "application": self.application,
-            "time_zone": self.time_zone,
-            "daylight_ind": self.daylight_ind,
-            "op_time_1": self.op_time_1,
-            "op_time_2": self.op_time_2,
-            "op_time_3": self.op_time_3,
-            "op_time_4": self.op_time_4,
-            "op_time_5": self.op_time_5,
-            "op_time_6": self.op_time_6,
-            "op_time_7": self.op_time_7,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}

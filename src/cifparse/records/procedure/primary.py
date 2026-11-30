@@ -117,7 +117,7 @@ class Primary(Base):
         self.rte_qual_2 = extract_field(line, w_pri.rte_qual_2)
         return self
 
-    def ordered_fields(self) -> dict:
+    def ordered_fields(self) -> list:
         result = []
         result.extend(super().ordered_leading())
         result.extend(
@@ -161,45 +161,3 @@ class Primary(Base):
         )
         result.extend(super().ordered_trailing())
         return result
-
-    def to_dict(self) -> dict:
-        leading_dict = super().get_leading_dict()
-        trailing_dict = super().get_trailing_dict()
-        this_dict = {
-            "cont_rec_no": self.cont_rec_no,
-            "desc_code": self.desc_code,
-            "turn_direction": self.turn_direction,
-            "rnp": self.rnp,
-            "path_term": self.path_term,
-            "tdv": self.tdv,
-            "rec_vhf": self.rec_vhf,
-            "rec_vhf_region": self.rec_vhf_region,
-            "arc_radius": self.arc_radius,
-            "theta": self.theta,
-            "rho": self.rho,
-            "course": self.course,
-            "true": self.true,
-            "dist_time": self.dist_time,
-            "time": self.time,
-            "rec_vhf_sec_code": self.rec_vhf_sec_code,
-            "rec_vhf_sub_code": self.rec_vhf_sub_code,
-            "alt_desc": self.alt_desc,
-            "atc": self.atc,
-            "alt_1": self.alt_1,
-            "fl_1": self.fl_1,
-            "alt_2": self.alt_2,
-            "fl_2": self.fl_2,
-            "trans_alt": self.trans_alt,
-            "speed_limit": self.speed_limit,
-            "vert_angle": self.vert_angle,
-            "center_fix": self.center_fix,
-            "mult_code": self.mult_code,
-            "center_fix_region": self.center_fix_region,
-            "center_fix_sec_code": self.center_fix_sec_code,
-            "center_fix_sub_code": self.center_fix_sub_code,
-            "gns_fms_id": self.gns_fms_id,
-            "speed_desc": self.speed_desc,
-            "rte_qual_1": self.rte_qual_1,
-            "rte_qual_2": self.rte_qual_2,
-        }
-        return {**leading_dict, **this_dict, **trailing_dict}
