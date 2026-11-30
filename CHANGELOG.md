@@ -1,5 +1,15 @@
 ## Changelog
 
+### [2.1.0] - 2026-11-29
+
+- Bugfix for `parse_path_points()` returning empty `PathPoint` records and `field_5227` dropping signed orthometric heights
+- Refactor Architecture: Registry-Driven Records, Export Layer, and Test Suite
+  - Registry-driven architecture — Replaced hand-rolled section/record routing with a declarative \_section_registry and auto-generated getters
+  - Record consolidation — Extracted shared logic into RecordBase/RestrictionBase, introduced a SubType enum, and collapsed per-type collection classes into a generic RecordCollection
+  - Export layer — Separated SQL generation (SQLiteSchemaBuilder) and file export (DatabaseExporter) from record/table classes
+  - Type hygiene — Named tuples for field widths, stronger type hints, explicit imports, proper logging
+  - Test suite — Added pytest-based tests covering parsing, records, sections, SQL, and end-to-end CIFP processing with fixtures
+
 ### [2.0.9] - 2025-11-08
 
 - Bugfix for missing `vert_angle` in `procedure_points` records.

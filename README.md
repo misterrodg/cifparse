@@ -1,18 +1,19 @@
 # cifparse
 
-cifparse is a parser for the Coded Instrument Flight Procedures file, released 
-every 28 days by the FAA. It allows pilots, dispatchers, and others interested 
-in flight data to quickly parse the file into Python dictionaries or a SQLite 
-database for use in other programs. For example, the parsed data can then be 
+cifparse is a parser for the Coded Instrument Flight Procedures file, released
+every 28 days by the FAA. It allows pilots, dispatchers, and others interested
+in flight data to quickly parse the file into Python dictionaries or a SQLite
+database for use in other programs. For example, the parsed data can then be
 used to draw maps of the flight paths, individual named points, or airspace.
 
-If you are interested in the mapping aspect, have a look at 
+If you are interested in the mapping aspect, have a look at
 [FacilityMapper](https://github.com/misterrodg/FacilityMapper).
 
 ## Versions
 
 | Version | Description                                                         | Release Date |
 | ------- | ------------------------------------------------------------------- | ------------ |
+| 2.1.0   | Refactor Architecture: Registry-Driven Records, Export, and Tests.  | 2026-11-29   |
 | 2.0.9   | Bugfix for missing `vert_angle` in `procedure_points` records.      | 2025-11-07   |
 | 2.0.8   | Bugfix for incorrect lat/lon parse in `controlled_points` records.  | 2025-10-23   |
 | 2.0.7   | Bugfix for incorrect time scale in `dist_time` field.               | 2025-08-20   |
