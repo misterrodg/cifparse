@@ -2,12 +2,8 @@ from .primary import Primary
 
 
 class PlanningContinuation(Primary):
-    def __init__(self, is_terminal: bool = False):
-        super().__init__(
-            "terminal_waypoint_planning_continuations"
-            if is_terminal
-            else "waypoint_planning_continuations"
-        )
+    def __init__(self):
+        super().__init__("terminal_waypoint_planning_continuations")
 
     def __repr__(self):
         return f"{self.__class__.__name__}: {self.waypoint_id}"

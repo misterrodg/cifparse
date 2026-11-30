@@ -12,10 +12,9 @@ class Planning(Base):
     se_ind: str
     se_date: str
 
-    def __init__(self, is_terminal: bool = False):
-        super().__init__(
-            "terminal_waypoint_plannings" if is_terminal else "waypoint_plannings"
-        )
+    def __init__(self):
+        # [TODO]: Update to `enroute_waypoint_plannings`. Skipping for now so as to avoid breaking changes for this update.
+        super().__init__("waypoint_plannings")
         self.cont_rec_no = None
         self.application = None
         self.fir_ident = None

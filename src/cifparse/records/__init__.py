@@ -20,15 +20,15 @@ The multi-record holder that owns *lists* of these records is
 
 Examples::
 
-    waypoint/          airport/           runway/
-      primary.py         primary.py         primary.py
-      continuation.py    continuation.py    continuation.py
-      planning.py        planning.py        simulation.py
-      base.py            base.py            base.py
-      widths.py          widths.py          widths.py
+    terminal_waypoint/          airport/           runway/
+      primary.py                  primary.py         primary.py
+      continuation.py             continuation.py    continuation.py
+      planning.py                 planning.py        simulation.py
+      base.py                     base.py            base.py
+      widths.py                   widths.py          widths.py
 
-    waypoints.py       airports.py        runways.py
-       └─ Waypoint        └─ Airport         └─ Runway
+    terminal_waypoints.py       airports.py        runways.py
+       └─ Waypoint                └─ Airport         └─ Runway
 
 Cycle metadata like the data-set validity period lives outside this
 package — see ``exporter._ValidityRecord``.

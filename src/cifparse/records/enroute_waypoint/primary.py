@@ -15,8 +15,10 @@ class Primary(Base):
     name_indicator: str
     name_description: str
 
-    def __init__(self, is_terminal: bool = False):
-        super().__init__("terminal_waypoints" if is_terminal else "waypoints")
+    def __init__(self, table_name_override: str | None = None):
+        super().__init__(
+            "waypoints" if table_name_override is None else table_name_override
+        )
         self.cont_rec_no = None
         self.type = None
         self.usage = None

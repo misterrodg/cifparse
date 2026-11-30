@@ -3,14 +3,14 @@ from cifparse.functions.field import extract_field
 from .application_type import ApplicationType as a_type
 from .record_base import RecordBase
 
-from .heli_waypoint.primary import Primary
-from .heli_waypoint.continuation import Continuation
-from .heli_waypoint.planning import Planning
-from .heli_waypoint.planning_continuation import PlanningContinuation
-from .heli_waypoint.widths import w_pri, w_con, w_pla
+from .terminal_waypoint.primary import Primary
+from .terminal_waypoint.continuation import Continuation
+from .terminal_waypoint.planning import Planning
+from .terminal_waypoint.planning_continuation import PlanningContinuation
+from .terminal_waypoint.widths import w_pri, w_con, w_pla
 
 
-class HeliWaypoint(RecordBase):
+class TerminalWaypoint(RecordBase):
     _sub_type_attrs: tuple = (
         "primary",
         "continuation",
@@ -21,16 +21,15 @@ class HeliWaypoint(RecordBase):
     continuation: list[Continuation]
     planning: list[Planning]
     planning_continuation: list[PlanningContinuation]
-    is_terminal: bool
 
-    def __init__(self, heli_waypoint_partition: list[str]):
+    def __init__(self, waypoint_partition: list[str]):
         self.primary = None
         self.continuation = []
         self.planning = []
         self.planning_continuation = []
 
         was_last_planning = False
-        for line in heli_waypoint_partition:
+        for line in waypoint_partition:
             cont_rec_no = extract_field(line, w_pri.cont_rec_no)
             if cont_rec_no in [0, 1]:
                 primary = Primary()

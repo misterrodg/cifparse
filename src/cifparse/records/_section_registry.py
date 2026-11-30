@@ -10,6 +10,7 @@ from .company_routes import CompanyRoute
 from .controlleds import Controlled
 from .cruise_tables import CruiseTable
 from .enroute_comms import EnrouteComm
+from .enroute_waypoints import EnrouteWaypoint
 from .fir_uirs import FIRUIR
 from .flight_plannings import FlightPlanning
 from .airport_gates import Gate
@@ -19,7 +20,7 @@ from .heli_procedures import HeliProcedure
 from .heli_msas import HeliMSA
 from .heli_taas import HeliTAA
 from .heli_terminal_comms import HeliTerminalComm
-from .heli_waypoints import HeliWaypoint
+from .heli_terminal_waypoints import HeliTerminalWaypoint
 from .holds import Hold
 from .loc_gss import LOC_GS
 from .mlss import MLS
@@ -35,8 +36,8 @@ from .runways import Runway
 from .taas import TAA
 from .terminal_comms import TerminalComm
 from .terminal_markers import TerminalMarker
+from .terminal_waypoints import TerminalWaypoint
 from .vhf_navaids import VHFNavaid
-from .waypoints import Waypoint
 
 from ._hooks import (
     _create_airways_table,
@@ -117,7 +118,7 @@ _SECTIONS: list[SectionEntry] = [
         "A",
         "Enroute Waypoints",
         "enroute_waypoints",
-        Waypoint,
+        EnrouteWaypoint,
         (0, 21),
         _STD_PLAN,
     ),
@@ -198,7 +199,7 @@ _SECTIONS: list[SectionEntry] = [
         "C",
         "Heli Terminal Waypoints",
         "heli_terminal_waypoints",
-        HeliWaypoint,
+        HeliTerminalWaypoint,
         (0, 21),
         _STD_PLAN,
     ),
@@ -263,10 +264,9 @@ _SECTIONS: list[SectionEntry] = [
         "C",
         "Terminal Waypoints",
         "terminal_waypoints",
-        Waypoint,
+        TerminalWaypoint,
         (0, 21),
         _STD_PLAN,
-        extra_kwargs={"is_terminal": True},
     ),
     SectionEntry(
         "P",

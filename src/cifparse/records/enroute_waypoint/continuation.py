@@ -9,12 +9,9 @@ class Continuation(Base):
     application: str
     notes: str
 
-    def __init__(self, is_terminal: bool = False):
-        super().__init__(
-            "terminal_waypoint_continuations"
-            if is_terminal
-            else "waypoint_continuations"
-        )
+    def __init__(self):
+        # [TODO]: Update to `enroute_waypoint_continuations`. Skipping for now so as to avoid breaking changes for this update.
+        super().__init__("waypoint_continuations")
         self.cont_rec_no = None
         self.application = None
         self.notes = None
