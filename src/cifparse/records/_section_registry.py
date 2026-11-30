@@ -76,6 +76,9 @@ class SectionEntry:
     partition_key: tuple[int, int] | None
     sub_type_codes: tuple[SubType, ...]
     merge_sub_codes: tuple[str, ...] = ()
+    alias: str | None = (
+        None  # [TODO]: Remove this in the next major version, and add note to readme/migration about change
+    )
     extra_kwargs: dict = field(default_factory=dict)
     after_db_hook: Callable | None = None
 
@@ -413,6 +416,7 @@ _SECTIONS: list[SectionEntry] = [
         Controlled,
         (0, 24),
         (SubType.PRIMARY, SubType.TIME),
+        alias="controlled",
         after_db_hook=_create_controlleds_tables,
     ),
     SectionEntry(
@@ -423,6 +427,7 @@ _SECTIONS: list[SectionEntry] = [
         FIRUIR,
         (0, 19),
         _STD,
+        alias="fir_uir",
     ),
     SectionEntry(
         "U",
@@ -432,6 +437,7 @@ _SECTIONS: list[SectionEntry] = [
         Restrictive,
         (0, 24),
         _STD_TIME,
+        alias="restrictive",
         after_db_hook=_create_restrictives_tables,
     ),
 ]
