@@ -57,6 +57,8 @@ class SQLiteSchemaBuilder:
         fields = first.ordered_fields()
         type_hints = first.get_fields()
 
+        db_cursor.execute(SQLiteSchemaBuilder.drop_statement(table_name))
+
         db_cursor.execute(
             SQLiteSchemaBuilder.create_statement(table_name, fields, type_hints)
         )
