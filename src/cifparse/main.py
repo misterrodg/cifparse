@@ -3,6 +3,7 @@ from .header import HeaderInfo
 from .records._section_registry import _SECTIONS, SectionEntry
 from .records.collection import RecordCollection
 from .sections import Sections
+from ._generated_methods import _CIFPMethods
 
 from enum import Enum, auto
 
@@ -17,7 +18,7 @@ class _Phase(Enum):
     PARSED = auto()
 
 
-class CIFP:
+class CIFP(_CIFPMethods):
     _phase: _Phase
     _exists: bool
     _file_path: str
